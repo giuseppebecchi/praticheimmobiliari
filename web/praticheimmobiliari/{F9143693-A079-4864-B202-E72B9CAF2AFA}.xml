@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<configuration date="2016/07/26" author="e.World Technology Ltd.">
+  <project id="{F9143693-A079-4864-B202-E72B9CAF2AFA}" file="C:\Users\admin\Documents\PHPMaker\Projects\phpmaker2017\praticheimmobiliari.pmp" name="praticheimmobiliari" product="PHPMaker" version="13.0" datetime="2016/07/26 23:40:23" languagefolder="phplang" userlevel="-2,&quot;Anonymous&quot;,0;0,&quot;Default&quot;,0;1,&quot;Gestore&quot;,111;2,&quot;Geometra&quot;,111;3,&quot;Agenzia&quot;,0">
+    <table id="comuni" name="comuni" caption="comuni" userlevel="-2,&quot;Anonymous&quot;,0;0,&quot;Default&quot;,0;1,&quot;Gestore&quot;,111;2,&quot;Geometra&quot;,0;3,&quot;Agenzia&quot;,0" priv="1" />
+    <table id="divisioni" name="divisioni" caption="Divisioni" userlevel="-2,&quot;Anonymous&quot;,0;0,&quot;Default&quot;,0;1,&quot;Gestore&quot;,111;2,&quot;Geometra&quot;,0;3,&quot;Agenzia&quot;,0" priv="1" />
+    <table id="documenti" name="documenti" caption="Documenti" userlevel="-2,&quot;Anonymous&quot;,0;0,&quot;Default&quot;,0;1,&quot;Gestore&quot;,111;2,&quot;Geometra&quot;,111;3,&quot;Agenzia&quot;,0" priv="1" />
+    <table id="password_resets" name="password_resets" caption="password resets" userlevel="-2,&quot;Anonymous&quot;,0;0,&quot;Default&quot;,0;1,&quot;Gestore&quot;,111;2,&quot;Geometra&quot;,0;3,&quot;Agenzia&quot;,0" priv="1" />
+    <table id="pratiche" name="pratiche" caption="Pratiche" userlevel="-2,&quot;Anonymous&quot;,0;0,&quot;Default&quot;,0;1,&quot;Gestore&quot;,111;2,&quot;Geometra&quot;,111;3,&quot;Agenzia&quot;,104" priv="1" />
+    <table id="proprietari" name="proprietari" caption="Proprietari" userlevel="-2,&quot;Anonymous&quot;,0;0,&quot;Default&quot;,0;1,&quot;Gestore&quot;,111;2,&quot;Geometra&quot;,111;3,&quot;Agenzia&quot;,0" priv="1" />
+    <table id="province" name="province" caption="province" userlevel="-2,&quot;Anonymous&quot;,0;0,&quot;Default&quot;,0;1,&quot;Gestore&quot;,111;2,&quot;Geometra&quot;,0;3,&quot;Agenzia&quot;,0" priv="1" />
+    <table id="regioni" name="regioni" caption="regioni" userlevel="-2,&quot;Anonymous&quot;,0;0,&quot;Default&quot;,0;1,&quot;Gestore&quot;,111;2,&quot;Geometra&quot;,0;3,&quot;Agenzia&quot;,0" priv="1" />
+    <table id="rilievi_pratiche" name="rilievi_pratiche" caption="Rilievi quote" userlevel="-2,&quot;Anonymous&quot;,0;0,&quot;Default&quot;,0;1,&quot;Gestore&quot;,111;2,&quot;Geometra&quot;,111;3,&quot;Agenzia&quot;,0" priv="1" />
+    <table id="stati_pratiche" name="stati_pratiche" caption="Stati pratiche" userlevel="-2,&quot;Anonymous&quot;,0;0,&quot;Default&quot;,0;1,&quot;Gestore&quot;,111;2,&quot;Geometra&quot;,0;3,&quot;Agenzia&quot;,0" priv="1" />
+    <table id="tipologie_documenti" name="tipologie_documenti" caption="Tipologie documenti" userlevel="-2,&quot;Anonymous&quot;,0;0,&quot;Default&quot;,0;1,&quot;Gestore&quot;,111;2,&quot;Geometra&quot;,0;3,&quot;Agenzia&quot;,0" priv="1" />
+    <table id="users" name="users" caption="Utenti" userlevel="-2,&quot;Anonymous&quot;,0;0,&quot;Default&quot;,0;1,&quot;Gestore&quot;,111;2,&quot;Geometra&quot;,0;3,&quot;Agenzia&quot;,0" priv="1" />
+    <table id="userlevelpermissions" name="userlevelpermissions" caption="userlevelpermissions" userlevel="-2,&quot;Anonymous&quot;,0;" priv="1" />
+    <table id="userlevels" name="userlevels" caption="userlevels" userlevel="-2,&quot;Anonymous&quot;,0;" priv="1" />
+    <table id="audittrail" name="audittrail" caption="audittrail" userlevel="-2,&quot;Anonymous&quot;,0;0,&quot;Default&quot;,0;1,&quot;Gestore&quot;,111;2,&quot;Geometra&quot;,111;3,&quot;Agenzia&quot;,0" priv="1" />
+  </project>
+</configuration>

@@ -1,0 +1,1294 @@
+<?php
+if (session_id() == "") session_start(); // Init session data
+ob_start(); // Turn on output buffering
+?>
+<?php include_once "ewcfg13.php" ?>
+<?php include_once ((EW_USE_ADODB) ? "adodb5/adodb.inc.php" : "ewmysql13.php") ?>
+<?php include_once "phpfn13.php" ?>
+<?php include_once "documentiagenzieinfo.php" ?>
+<?php include_once "praticheinfo.php" ?>
+<?php include_once "usersinfo.php" ?>
+<?php include_once "userfn13.php" ?>
+<?php
+
+//
+// Page class
+//
+
+$documentiagenzie_add = NULL; // Initialize page object first
+
+class cdocumentiagenzie_add extends cdocumentiagenzie {
+
+	// Page ID
+	var $PageID = 'add';
+
+	// Project ID
+	var $ProjectID = "{F9143693-A079-4864-B202-E72B9CAF2AFA}";
+
+	// Table name
+	var $TableName = 'documentiagenzie';
+
+	// Page object name
+	var $PageObjName = 'documentiagenzie_add';
+
+	// Page name
+	function PageName() {
+		return ew_CurrentPage();
+	}
+
+	// Page URL
+	function PageUrl() {
+		$PageUrl = ew_CurrentPage() . "?";
+		if ($this->UseTokenInUrl) $PageUrl .= "t=" . $this->TableVar . "&"; // Add page token
+		return $PageUrl;
+	}
+
+	// Message
+	function getMessage() {
+		return @$_SESSION[EW_SESSION_MESSAGE];
+	}
+
+	function setMessage($v) {
+		ew_AddMessage($_SESSION[EW_SESSION_MESSAGE], $v);
+	}
+
+	function getFailureMessage() {
+		return @$_SESSION[EW_SESSION_FAILURE_MESSAGE];
+	}
+
+	function setFailureMessage($v) {
+		ew_AddMessage($_SESSION[EW_SESSION_FAILURE_MESSAGE], $v);
+	}
+
+	function getSuccessMessage() {
+		return @$_SESSION[EW_SESSION_SUCCESS_MESSAGE];
+	}
+
+	function setSuccessMessage($v) {
+		ew_AddMessage($_SESSION[EW_SESSION_SUCCESS_MESSAGE], $v);
+	}
+
+	function getWarningMessage() {
+		return @$_SESSION[EW_SESSION_WARNING_MESSAGE];
+	}
+
+	function setWarningMessage($v) {
+		ew_AddMessage($_SESSION[EW_SESSION_WARNING_MESSAGE], $v);
+	}
+
+	// Methods to clear message
+	function ClearMessage() {
+		$_SESSION[EW_SESSION_MESSAGE] = "";
+	}
+
+	function ClearFailureMessage() {
+		$_SESSION[EW_SESSION_FAILURE_MESSAGE] = "";
+	}
+
+	function ClearSuccessMessage() {
+		$_SESSION[EW_SESSION_SUCCESS_MESSAGE] = "";
+	}
+
+	function ClearWarningMessage() {
+		$_SESSION[EW_SESSION_WARNING_MESSAGE] = "";
+	}
+
+	function ClearMessages() {
+		$_SESSION[EW_SESSION_MESSAGE] = "";
+		$_SESSION[EW_SESSION_FAILURE_MESSAGE] = "";
+		$_SESSION[EW_SESSION_SUCCESS_MESSAGE] = "";
+		$_SESSION[EW_SESSION_WARNING_MESSAGE] = "";
+	}
+
+	// Show message
+	function ShowMessage() {
+		$hidden = FALSE;
+		$html = "";
+
+		// Message
+		$sMessage = $this->getMessage();
+		if (method_exists($this, "Message_Showing"))
+			$this->Message_Showing($sMessage, "");
+		if ($sMessage <> "") { // Message in Session, display
+			if (!$hidden)
+				$sMessage = "<button type=\"button\" class=\"close\" data-dismiss=\"alert\">&times;</button>" . $sMessage;
+			$html .= "<div class=\"alert alert-info ewInfo\">" . $sMessage . "</div>";
+			$_SESSION[EW_SESSION_MESSAGE] = ""; // Clear message in Session
+		}
+
+		// Warning message
+		$sWarningMessage = $this->getWarningMessage();
+		if (method_exists($this, "Message_Showing"))
+			$this->Message_Showing($sWarningMessage, "warning");
+		if ($sWarningMessage <> "") { // Message in Session, display
+			if (!$hidden)
+				$sWarningMessage = "<button type=\"button\" class=\"close\" data-dismiss=\"alert\">&times;</button>" . $sWarningMessage;
+			$html .= "<div class=\"alert alert-warning ewWarning\">" . $sWarningMessage . "</div>";
+			$_SESSION[EW_SESSION_WARNING_MESSAGE] = ""; // Clear message in Session
+		}
+
+		// Success message
+		$sSuccessMessage = $this->getSuccessMessage();
+		if (method_exists($this, "Message_Showing"))
+			$this->Message_Showing($sSuccessMessage, "success");
+		if ($sSuccessMessage <> "") { // Message in Session, display
+			if (!$hidden)
+				$sSuccessMessage = "<button type=\"button\" class=\"close\" data-dismiss=\"alert\">&times;</button>" . $sSuccessMessage;
+			$html .= "<div class=\"alert alert-success ewSuccess\">" . $sSuccessMessage . "</div>";
+			$_SESSION[EW_SESSION_SUCCESS_MESSAGE] = ""; // Clear message in Session
+		}
+
+		// Failure message
+		$sErrorMessage = $this->getFailureMessage();
+		if (method_exists($this, "Message_Showing"))
+			$this->Message_Showing($sErrorMessage, "failure");
+		if ($sErrorMessage <> "") { // Message in Session, display
+			if (!$hidden)
+				$sErrorMessage = "<button type=\"button\" class=\"close\" data-dismiss=\"alert\">&times;</button>" . $sErrorMessage;
+			$html .= "<div class=\"alert alert-danger ewError\">" . $sErrorMessage . "</div>";
+			$_SESSION[EW_SESSION_FAILURE_MESSAGE] = ""; // Clear message in Session
+		}
+		echo "<div class=\"ewMessageDialog\"" . (($hidden) ? " style=\"display: none;\"" : "") . ">" . $html . "</div>";
+	}
+	var $PageHeader;
+	var $PageFooter;
+
+	// Show Page Header
+	function ShowPageHeader() {
+		$sHeader = $this->PageHeader;
+		$this->Page_DataRendering($sHeader);
+		if ($sHeader <> "") { // Header exists, display
+			echo "<p>" . $sHeader . "</p>";
+		}
+	}
+
+	// Show Page Footer
+	function ShowPageFooter() {
+		$sFooter = $this->PageFooter;
+		$this->Page_DataRendered($sFooter);
+		if ($sFooter <> "") { // Footer exists, display
+			echo "<p>" . $sFooter . "</p>";
+		}
+	}
+
+	// Validate page request
+	function IsPageRequest() {
+		global $objForm;
+		if ($this->UseTokenInUrl) {
+			if ($objForm)
+				return ($this->TableVar == $objForm->GetValue("t"));
+			if (@$_GET["t"] <> "")
+				return ($this->TableVar == $_GET["t"]);
+		} else {
+			return TRUE;
+		}
+	}
+	var $Token = "";
+	var $TokenTimeout = 0;
+	var $CheckToken = EW_CHECK_TOKEN;
+	var $CheckTokenFn = "ew_CheckToken";
+	var $CreateTokenFn = "ew_CreateToken";
+
+	// Valid Post
+	function ValidPost() {
+		if (!$this->CheckToken || !ew_IsHttpPost())
+			return TRUE;
+		if (!isset($_POST[EW_TOKEN_NAME]))
+			return FALSE;
+		$fn = $this->CheckTokenFn;
+		if (is_callable($fn))
+			return $fn($_POST[EW_TOKEN_NAME], $this->TokenTimeout);
+		return FALSE;
+	}
+
+	// Create Token
+	function CreateToken() {
+		global $gsToken;
+		if ($this->CheckToken) {
+			$fn = $this->CreateTokenFn;
+			if ($this->Token == "" && is_callable($fn)) // Create token
+				$this->Token = $fn();
+			$gsToken = $this->Token; // Save to global variable
+		}
+	}
+
+	//
+	// Page class constructor
+	//
+	function __construct() {
+		global $conn, $Language;
+		global $UserTable, $UserTableConn;
+		$GLOBALS["Page"] = &$this;
+		$this->TokenTimeout = ew_SessionTimeoutTime();
+
+		// Language object
+		if (!isset($Language)) $Language = new cLanguage();
+
+		// Parent constuctor
+		parent::__construct();
+
+		// Table object (documentiagenzie)
+		if (!isset($GLOBALS["documentiagenzie"]) || get_class($GLOBALS["documentiagenzie"]) == "cdocumentiagenzie") {
+			$GLOBALS["documentiagenzie"] = &$this;
+			$GLOBALS["Table"] = &$GLOBALS["documentiagenzie"];
+		}
+
+		// Table object (pratiche)
+		if (!isset($GLOBALS['pratiche'])) $GLOBALS['pratiche'] = new cpratiche();
+
+		// Table object (users)
+		if (!isset($GLOBALS['users'])) $GLOBALS['users'] = new cusers();
+
+		// Page ID
+		if (!defined("EW_PAGE_ID"))
+			define("EW_PAGE_ID", 'add', TRUE);
+
+		// Table name (for backward compatibility)
+		if (!defined("EW_TABLE_NAME"))
+			define("EW_TABLE_NAME", 'documentiagenzie', TRUE);
+
+		// Start timer
+		if (!isset($GLOBALS["gTimer"])) $GLOBALS["gTimer"] = new cTimer();
+
+		// Open connection
+		if (!isset($conn)) $conn = ew_Connect($this->DBID);
+
+		// User table object (users)
+		if (!isset($UserTable)) {
+			$UserTable = new cusers();
+			$UserTableConn = Conn($UserTable->DBID);
+		}
+	}
+
+	//
+	//  Page_Init
+	//
+	function Page_Init() {
+		global $gsExport, $gsCustomExport, $gsExportFile, $UserProfile, $Language, $Security, $objForm;
+
+		// Security
+		$Security = new cAdvancedSecurity();
+		if (!$Security->IsLoggedIn()) $Security->AutoLogin();
+		if ($Security->IsLoggedIn()) $Security->TablePermission_Loading();
+		$Security->LoadCurrentUserLevel($this->ProjectID . $this->TableName);
+		if ($Security->IsLoggedIn()) $Security->TablePermission_Loaded();
+		if (!$Security->CanAdd()) {
+			$Security->SaveLastUrl();
+			$this->setFailureMessage(ew_DeniedMsg()); // Set no permission
+			if ($Security->CanList())
+				$this->Page_Terminate(ew_GetUrl("documentiagenzielist.php"));
+			else
+				$this->Page_Terminate(ew_GetUrl("login.php"));
+		}
+		if ($Security->IsLoggedIn()) {
+			$Security->UserID_Loading();
+			$Security->LoadUserID();
+			$Security->UserID_Loaded();
+		}
+
+		// Create form object
+		$objForm = new cFormObj();
+		$this->CurrentAction = (@$_GET["a"] <> "") ? $_GET["a"] : @$_POST["a_list"]; // Set up current action
+		$this->tipologie_documenti_id->SetVisibility();
+		$this->descrizione->SetVisibility();
+		$this->file->SetVisibility();
+		$this->data_documento->SetVisibility();
+
+		// Global Page Loading event (in userfn*.php)
+		Page_Loading();
+
+		// Page Load event
+		$this->Page_Load();
+
+		// Check token
+		if (!$this->ValidPost()) {
+			echo $Language->Phrase("InvalidPostRequest");
+			$this->Page_Terminate();
+			exit();
+		}
+
+		// Process auto fill
+		if (@$_POST["ajax"] == "autofill") {
+			$results = $this->GetAutoFill(@$_POST["name"], @$_POST["q"]);
+			if ($results) {
+
+				// Clean output buffer
+				if (!EW_DEBUG_ENABLED && ob_get_length())
+					ob_end_clean();
+				echo $results;
+				$this->Page_Terminate();
+				exit();
+			}
+		}
+
+		// Create Token
+		$this->CreateToken();
+	}
+
+	//
+	// Page_Terminate
+	//
+	function Page_Terminate($url = "") {
+		global $gsExportFile, $gTmpImages;
+
+		// Page Unload event
+		$this->Page_Unload();
+
+		// Global Page Unloaded event (in userfn*.php)
+		Page_Unloaded();
+
+		// Export
+		global $EW_EXPORT, $documentiagenzie;
+		if ($this->CustomExport <> "" && $this->CustomExport == $this->Export && array_key_exists($this->CustomExport, $EW_EXPORT)) {
+				$sContent = ob_get_contents();
+			if ($gsExportFile == "") $gsExportFile = $this->TableVar;
+			$class = $EW_EXPORT[$this->CustomExport];
+			if (class_exists($class)) {
+				$doc = new $class($documentiagenzie);
+				$doc->Text = $sContent;
+				if ($this->Export == "email")
+					echo $this->ExportEmail($doc->Text);
+				else
+					$doc->Export();
+				ew_DeleteTmpImages(); // Delete temp images
+				exit();
+			}
+		}
+		$this->Page_Redirecting($url);
+
+		 // Close connection
+		ew_CloseConn();
+
+		// Go to URL if specified
+		if ($url <> "") {
+			if (!EW_DEBUG_ENABLED && ob_get_length())
+				ob_end_clean();
+
+			// Handle modal response
+			if ($this->IsModal) {
+				$row = array();
+				$row["url"] = $url;
+				echo ew_ArrayToJson(array($row));
+			} else {
+				header("Location: " . $url);
+			}
+		}
+		exit();
+	}
+	var $FormClassName = "form-horizontal ewForm ewAddForm";
+	var $IsModal = FALSE;
+	var $DbMasterFilter = "";
+	var $DbDetailFilter = "";
+	var $StartRec;
+	var $Priv = 0;
+	var $OldRecordset;
+	var $CopyRecord;
+
+	// 
+	// Page main
+	//
+	function Page_Main() {
+		global $objForm, $Language, $gsFormError;
+		global $gbSkipHeaderFooter;
+
+		// Check modal
+		$this->IsModal = (@$_GET["modal"] == "1" || @$_POST["modal"] == "1");
+		if ($this->IsModal)
+			$gbSkipHeaderFooter = TRUE;
+
+		// Set up master/detail parameters
+		$this->SetUpMasterParms();
+
+		// Process form if post back
+		if (@$_POST["a_add"] <> "") {
+			$this->CurrentAction = $_POST["a_add"]; // Get form action
+			$this->CopyRecord = $this->LoadOldRecord(); // Load old recordset
+			$this->LoadFormValues(); // Load form values
+		} else { // Not post back
+
+			// Load key values from QueryString
+			$this->CopyRecord = TRUE;
+			if (@$_GET["id"] != "") {
+				$this->id->setQueryStringValue($_GET["id"]);
+				$this->setKey("id", $this->id->CurrentValue); // Set up key
+			} else {
+				$this->setKey("id", ""); // Clear key
+				$this->CopyRecord = FALSE;
+			}
+			if ($this->CopyRecord) {
+				$this->CurrentAction = "C"; // Copy record
+			} else {
+				$this->CurrentAction = "I"; // Display blank record
+			}
+		}
+
+		// Set up Breadcrumb
+		$this->SetupBreadcrumb();
+
+		// Validate form if post back
+		if (@$_POST["a_add"] <> "") {
+			if (!$this->ValidateForm()) {
+				$this->CurrentAction = "I"; // Form error, reset action
+				$this->EventCancelled = TRUE; // Event cancelled
+				$this->RestoreFormValues(); // Restore form values
+				$this->setFailureMessage($gsFormError);
+			}
+		} else {
+			if ($this->CurrentAction == "I") // Load default values for blank record
+				$this->LoadDefaultValues();
+		}
+
+		// Perform action based on action code
+		switch ($this->CurrentAction) {
+			case "I": // Blank record, no action required
+				break;
+			case "C": // Copy an existing record
+				if (!$this->LoadRow()) { // Load record based on key
+					if ($this->getFailureMessage() == "") $this->setFailureMessage($Language->Phrase("NoRecord")); // No record found
+					$this->Page_Terminate("documentiagenzielist.php"); // No matching record, return to list
+				}
+				break;
+			case "A": // Add new record
+				$this->SendEmail = TRUE; // Send email on add success
+				if ($this->AddRow($this->OldRecordset)) { // Add successful
+					if ($this->getSuccessMessage() == "")
+						$this->setSuccessMessage($Language->Phrase("AddSuccess")); // Set up success message
+					$sReturnUrl = $this->getReturnUrl();
+					if (ew_GetPageName($sReturnUrl) == "documentiagenzielist.php")
+						$sReturnUrl = $this->AddMasterUrl($sReturnUrl); // List page, return to list page with correct master key if necessary
+					elseif (ew_GetPageName($sReturnUrl) == "documentiagenzieview.php")
+						$sReturnUrl = $this->GetViewUrl(); // View page, return to view page with keyurl directly
+					$this->Page_Terminate($sReturnUrl); // Clean up and return
+				} else {
+					$this->EventCancelled = TRUE; // Event cancelled
+					$this->RestoreFormValues(); // Add failed, restore form values
+				}
+		}
+
+		// Render row based on row type
+		$this->RowType = EW_ROWTYPE_ADD; // Render add type
+
+		// Render row
+		$this->ResetAttrs();
+		$this->RenderRow();
+	}
+
+	// Get upload files
+	function GetUploadFiles() {
+		global $objForm, $Language;
+
+		// Get upload data
+		$this->file->Upload->Index = $objForm->Index;
+		$this->file->Upload->UploadFile();
+		$this->file->CurrentValue = $this->file->Upload->FileName;
+	}
+
+	// Load default values
+	function LoadDefaultValues() {
+		$this->tipologie_documenti_id->CurrentValue = 7;
+		$this->descrizione->CurrentValue = NULL;
+		$this->descrizione->OldValue = $this->descrizione->CurrentValue;
+		$this->file->Upload->DbValue = NULL;
+		$this->file->OldValue = $this->file->Upload->DbValue;
+		$this->file->CurrentValue = NULL; // Clear file related field
+		$this->data_documento->CurrentValue = NULL;
+		$this->data_documento->OldValue = $this->data_documento->CurrentValue;
+	}
+
+	// Load form values
+	function LoadFormValues() {
+
+		// Load from form
+		global $objForm;
+		$this->GetUploadFiles(); // Get upload files
+		if (!$this->tipologie_documenti_id->FldIsDetailKey) {
+			$this->tipologie_documenti_id->setFormValue($objForm->GetValue("x_tipologie_documenti_id"));
+		}
+		if (!$this->descrizione->FldIsDetailKey) {
+			$this->descrizione->setFormValue($objForm->GetValue("x_descrizione"));
+		}
+		if (!$this->data_documento->FldIsDetailKey) {
+			$this->data_documento->setFormValue($objForm->GetValue("x_data_documento"));
+		}
+	}
+
+	// Restore form values
+	function RestoreFormValues() {
+		global $objForm;
+		$this->LoadOldRecord();
+		$this->tipologie_documenti_id->CurrentValue = $this->tipologie_documenti_id->FormValue;
+		$this->descrizione->CurrentValue = $this->descrizione->FormValue;
+		$this->data_documento->CurrentValue = $this->data_documento->FormValue;
+	}
+
+	// Load row based on key values
+	function LoadRow() {
+		global $Security, $Language;
+		$sFilter = $this->KeyFilter();
+
+		// Call Row Selecting event
+		$this->Row_Selecting($sFilter);
+
+		// Load SQL based on filter
+		$this->CurrentFilter = $sFilter;
+		$sSql = $this->SQL();
+		$conn = &$this->Connection();
+		$res = FALSE;
+		$rs = ew_LoadRecordset($sSql, $conn);
+		if ($rs && !$rs->EOF) {
+			$res = TRUE;
+			$this->LoadRowValues($rs); // Load row values
+			$rs->Close();
+		}
+		return $res;
+	}
+
+	// Load row values from recordset
+	function LoadRowValues(&$rs) {
+		if (!$rs || $rs->EOF) return;
+
+		// Call Row Selected event
+		$row = &$rs->fields;
+		$this->Row_Selected($row);
+		$this->id->setDbValue($rs->fields('id'));
+		$this->tipologie_documenti_id->setDbValue($rs->fields('tipologie_documenti_id'));
+		$this->pratiche_id->setDbValue($rs->fields('pratiche_id'));
+		$this->descrizione->setDbValue($rs->fields('descrizione'));
+		$this->file->Upload->DbValue = $rs->fields('file');
+		$this->file->CurrentValue = $this->file->Upload->DbValue;
+		$this->data_documento->setDbValue($rs->fields('data_documento'));
+		$this->updated_at->setDbValue($rs->fields('updated_at'));
+		$this->created_at->setDbValue($rs->fields('created_at'));
+		$this->deleted_at->setDbValue($rs->fields('deleted_at'));
+	}
+
+	// Load DbValue from recordset
+	function LoadDbValues(&$rs) {
+		if (!$rs || !is_array($rs) && $rs->EOF) return;
+		$row = is_array($rs) ? $rs : $rs->fields;
+		$this->id->DbValue = $row['id'];
+		$this->tipologie_documenti_id->DbValue = $row['tipologie_documenti_id'];
+		$this->pratiche_id->DbValue = $row['pratiche_id'];
+		$this->descrizione->DbValue = $row['descrizione'];
+		$this->file->Upload->DbValue = $row['file'];
+		$this->data_documento->DbValue = $row['data_documento'];
+		$this->updated_at->DbValue = $row['updated_at'];
+		$this->created_at->DbValue = $row['created_at'];
+		$this->deleted_at->DbValue = $row['deleted_at'];
+	}
+
+	// Load old record
+	function LoadOldRecord() {
+
+		// Load key values from Session
+		$bValidKey = TRUE;
+		if (strval($this->getKey("id")) <> "")
+			$this->id->CurrentValue = $this->getKey("id"); // id
+		else
+			$bValidKey = FALSE;
+
+		// Load old recordset
+		if ($bValidKey) {
+			$this->CurrentFilter = $this->KeyFilter();
+			$sSql = $this->SQL();
+			$conn = &$this->Connection();
+			$this->OldRecordset = ew_LoadRecordset($sSql, $conn);
+			$this->LoadRowValues($this->OldRecordset); // Load row values
+		} else {
+			$this->OldRecordset = NULL;
+		}
+		return $bValidKey;
+	}
+
+	// Render row values based on field settings
+	function RenderRow() {
+		global $Security, $Language, $gsLanguage;
+
+		// Initialize URLs
+		// Call Row_Rendering event
+
+		$this->Row_Rendering();
+
+		// Common render codes for all row types
+		// id
+		// tipologie_documenti_id
+		// pratiche_id
+		// descrizione
+		// file
+		// data_documento
+		// updated_at
+		// created_at
+		// deleted_at
+
+		if ($this->RowType == EW_ROWTYPE_VIEW) { // View row
+
+		// id
+		$this->id->ViewValue = $this->id->CurrentValue;
+		$this->id->ViewCustomAttributes = "";
+
+		// tipologie_documenti_id
+		if (strval($this->tipologie_documenti_id->CurrentValue) <> "") {
+			$sFilterWrk = "`id`" . ew_SearchString("=", $this->tipologie_documenti_id->CurrentValue, EW_DATATYPE_NUMBER, "");
+		$sSqlWrk = "SELECT `id`, `titolo` AS `DispFld`, '' AS `Disp2Fld`, '' AS `Disp3Fld`, '' AS `Disp4Fld` FROM `tipologie_documenti`";
+		$sWhereWrk = "";
+		$this->tipologie_documenti_id->LookupFilters = array();
+		$lookuptblfilter = "`id` = 7 ";
+		ew_AddFilter($sWhereWrk, $lookuptblfilter);
+		ew_AddFilter($sWhereWrk, $sFilterWrk);
+		$this->Lookup_Selecting($this->tipologie_documenti_id, $sWhereWrk); // Call Lookup selecting
+		if ($sWhereWrk <> "") $sSqlWrk .= " WHERE " . $sWhereWrk;
+			$rswrk = Conn()->Execute($sSqlWrk);
+			if ($rswrk && !$rswrk->EOF) { // Lookup values found
+				$arwrk = array();
+				$arwrk[1] = $rswrk->fields('DispFld');
+				$this->tipologie_documenti_id->ViewValue = $this->tipologie_documenti_id->DisplayValue($arwrk);
+				$rswrk->Close();
+			} else {
+				$this->tipologie_documenti_id->ViewValue = $this->tipologie_documenti_id->CurrentValue;
+			}
+		} else {
+			$this->tipologie_documenti_id->ViewValue = NULL;
+		}
+		$this->tipologie_documenti_id->ViewCustomAttributes = "";
+
+		// pratiche_id
+		$this->pratiche_id->ViewValue = $this->pratiche_id->CurrentValue;
+		$this->pratiche_id->ViewCustomAttributes = "";
+
+		// descrizione
+		$this->descrizione->ViewValue = $this->descrizione->CurrentValue;
+		$this->descrizione->ViewCustomAttributes = "";
+
+		// file
+		if (!ew_Empty($this->file->Upload->DbValue)) {
+			$this->file->ViewValue = $this->file->Upload->DbValue;
+		} else {
+			$this->file->ViewValue = "";
+		}
+		$this->file->ViewCustomAttributes = "";
+
+		// data_documento
+		$this->data_documento->ViewValue = $this->data_documento->CurrentValue;
+		$this->data_documento->ViewCustomAttributes = "";
+
+		// updated_at
+		$this->updated_at->ViewValue = $this->updated_at->CurrentValue;
+		$this->updated_at->ViewValue = ew_FormatDateTime($this->updated_at->ViewValue, 0);
+		$this->updated_at->ViewCustomAttributes = "";
+
+		// created_at
+		$this->created_at->ViewValue = $this->created_at->CurrentValue;
+		$this->created_at->ViewValue = ew_FormatDateTime($this->created_at->ViewValue, 0);
+		$this->created_at->ViewCustomAttributes = "";
+
+		// deleted_at
+		$this->deleted_at->ViewValue = $this->deleted_at->CurrentValue;
+		$this->deleted_at->ViewValue = ew_FormatDateTime($this->deleted_at->ViewValue, 0);
+		$this->deleted_at->ViewCustomAttributes = "";
+
+			// tipologie_documenti_id
+			$this->tipologie_documenti_id->LinkCustomAttributes = "";
+			$this->tipologie_documenti_id->HrefValue = "";
+			$this->tipologie_documenti_id->TooltipValue = "";
+
+			// descrizione
+			$this->descrizione->LinkCustomAttributes = "";
+			$this->descrizione->HrefValue = "";
+			$this->descrizione->TooltipValue = "";
+
+			// file
+			$this->file->LinkCustomAttributes = "";
+			$this->file->HrefValue = "";
+			$this->file->HrefValue2 = $this->file->UploadPath . $this->file->Upload->DbValue;
+			$this->file->TooltipValue = "";
+
+			// data_documento
+			$this->data_documento->LinkCustomAttributes = "";
+			$this->data_documento->HrefValue = "";
+			$this->data_documento->TooltipValue = "";
+		} elseif ($this->RowType == EW_ROWTYPE_ADD) { // Add row
+
+			// tipologie_documenti_id
+			$this->tipologie_documenti_id->EditAttrs["class"] = "form-control";
+			$this->tipologie_documenti_id->EditCustomAttributes = "";
+			if (trim(strval($this->tipologie_documenti_id->CurrentValue)) == "") {
+				$sFilterWrk = "0=1";
+			} else {
+				$sFilterWrk = "`id`" . ew_SearchString("=", $this->tipologie_documenti_id->CurrentValue, EW_DATATYPE_NUMBER, "");
+			}
+			$sSqlWrk = "SELECT `id`, `titolo` AS `DispFld`, '' AS `Disp2Fld`, '' AS `Disp3Fld`, '' AS `Disp4Fld`, '' AS `SelectFilterFld`, '' AS `SelectFilterFld2`, '' AS `SelectFilterFld3`, '' AS `SelectFilterFld4` FROM `tipologie_documenti`";
+			$sWhereWrk = "";
+			$this->tipologie_documenti_id->LookupFilters = array();
+			$lookuptblfilter = "`id` = 7 ";
+			ew_AddFilter($sWhereWrk, $lookuptblfilter);
+			ew_AddFilter($sWhereWrk, $sFilterWrk);
+			$this->Lookup_Selecting($this->tipologie_documenti_id, $sWhereWrk); // Call Lookup selecting
+			if ($sWhereWrk <> "") $sSqlWrk .= " WHERE " . $sWhereWrk;
+			$rswrk = Conn()->Execute($sSqlWrk);
+			$arwrk = ($rswrk) ? $rswrk->GetRows() : array();
+			if ($rswrk) $rswrk->Close();
+			$this->tipologie_documenti_id->EditValue = $arwrk;
+
+			// descrizione
+			$this->descrizione->EditAttrs["class"] = "form-control";
+			$this->descrizione->EditCustomAttributes = "";
+			$this->descrizione->EditValue = ew_HtmlEncode($this->descrizione->CurrentValue);
+			$this->descrizione->PlaceHolder = ew_RemoveHtml($this->descrizione->FldCaption());
+
+			// file
+			$this->file->EditAttrs["class"] = "form-control";
+			$this->file->EditCustomAttributes = "";
+			if (!ew_Empty($this->file->Upload->DbValue)) {
+				$this->file->EditValue = $this->file->Upload->DbValue;
+			} else {
+				$this->file->EditValue = "";
+			}
+			if (!ew_Empty($this->file->CurrentValue))
+				$this->file->Upload->FileName = $this->file->CurrentValue;
+			if (($this->CurrentAction == "I" || $this->CurrentAction == "C") && !$this->EventCancelled) ew_RenderUploadField($this->file);
+
+			// data_documento
+			$this->data_documento->EditAttrs["class"] = "form-control";
+			$this->data_documento->EditCustomAttributes = "";
+			$this->data_documento->EditValue = ew_HtmlEncode($this->data_documento->CurrentValue);
+			$this->data_documento->PlaceHolder = ew_RemoveHtml($this->data_documento->FldCaption());
+
+			// Add refer script
+			// tipologie_documenti_id
+
+			$this->tipologie_documenti_id->LinkCustomAttributes = "";
+			$this->tipologie_documenti_id->HrefValue = "";
+
+			// descrizione
+			$this->descrizione->LinkCustomAttributes = "";
+			$this->descrizione->HrefValue = "";
+
+			// file
+			$this->file->LinkCustomAttributes = "";
+			$this->file->HrefValue = "";
+			$this->file->HrefValue2 = $this->file->UploadPath . $this->file->Upload->DbValue;
+
+			// data_documento
+			$this->data_documento->LinkCustomAttributes = "";
+			$this->data_documento->HrefValue = "";
+		}
+		if ($this->RowType == EW_ROWTYPE_ADD ||
+			$this->RowType == EW_ROWTYPE_EDIT ||
+			$this->RowType == EW_ROWTYPE_SEARCH) { // Add / Edit / Search row
+			$this->SetupFieldTitles();
+		}
+
+		// Call Row Rendered event
+		if ($this->RowType <> EW_ROWTYPE_AGGREGATEINIT)
+			$this->Row_Rendered();
+	}
+
+	// Validate form
+	function ValidateForm() {
+		global $Language, $gsFormError;
+
+		// Initialize form error message
+		$gsFormError = "";
+
+		// Check if validation required
+		if (!EW_SERVER_VALIDATE)
+			return ($gsFormError == "");
+		if ($this->file->Upload->FileName == "" && !$this->file->Upload->KeepFile) {
+			ew_AddMessage($gsFormError, str_replace("%s", $this->file->FldCaption(), $this->file->ReqErrMsg));
+		}
+		if (!$this->data_documento->FldIsDetailKey && !is_null($this->data_documento->FormValue) && $this->data_documento->FormValue == "") {
+			ew_AddMessage($gsFormError, str_replace("%s", $this->data_documento->FldCaption(), $this->data_documento->ReqErrMsg));
+		}
+		if (!ew_CheckDateDef($this->data_documento->FormValue)) {
+			ew_AddMessage($gsFormError, $this->data_documento->FldErrMsg());
+		}
+
+		// Return validate result
+		$ValidateForm = ($gsFormError == "");
+
+		// Call Form_CustomValidate event
+		$sFormCustomError = "";
+		$ValidateForm = $ValidateForm && $this->Form_CustomValidate($sFormCustomError);
+		if ($sFormCustomError <> "") {
+			ew_AddMessage($gsFormError, $sFormCustomError);
+		}
+		return $ValidateForm;
+	}
+
+	// Add record
+	function AddRow($rsold = NULL) {
+		global $Language, $Security;
+
+		// Check referential integrity for master table 'pratiche'
+		$bValidMasterRecord = TRUE;
+		$sMasterFilter = $this->SqlMasterFilter_pratiche();
+		if ($this->pratiche_id->getSessionValue() <> "") {
+			$sMasterFilter = str_replace("@id@", ew_AdjustSql($this->pratiche_id->getSessionValue(), "DB"), $sMasterFilter);
+		} else {
+			$bValidMasterRecord = FALSE;
+		}
+		if ($bValidMasterRecord) {
+			if (!isset($GLOBALS["pratiche"])) $GLOBALS["pratiche"] = new cpratiche();
+			$rsmaster = $GLOBALS["pratiche"]->LoadRs($sMasterFilter);
+			$bValidMasterRecord = ($rsmaster && !$rsmaster->EOF);
+			$rsmaster->Close();
+		}
+		if (!$bValidMasterRecord) {
+			$sRelatedRecordMsg = str_replace("%t", "pratiche", $Language->Phrase("RelatedRecordRequired"));
+			$this->setFailureMessage($sRelatedRecordMsg);
+			return FALSE;
+		}
+		$conn = &$this->Connection();
+
+		// Load db values from rsold
+		if ($rsold) {
+			$this->LoadDbValues($rsold);
+		}
+		$rsnew = array();
+
+		// tipologie_documenti_id
+		$this->tipologie_documenti_id->SetDbValueDef($rsnew, $this->tipologie_documenti_id->CurrentValue, NULL, FALSE);
+
+		// descrizione
+		$this->descrizione->SetDbValueDef($rsnew, $this->descrizione->CurrentValue, NULL, FALSE);
+
+		// file
+		if ($this->file->Visible && !$this->file->Upload->KeepFile) {
+			$this->file->Upload->DbValue = ""; // No need to delete old file
+			if ($this->file->Upload->FileName == "") {
+				$rsnew['file'] = NULL;
+			} else {
+				$rsnew['file'] = $this->file->Upload->FileName;
+			}
+		}
+
+		// data_documento
+		$this->data_documento->SetDbValueDef($rsnew, $this->data_documento->CurrentValue, "", FALSE);
+
+		// pratiche_id
+		if ($this->pratiche_id->getSessionValue() <> "") {
+			$rsnew['pratiche_id'] = $this->pratiche_id->getSessionValue();
+		}
+		if ($this->file->Visible && !$this->file->Upload->KeepFile) {
+			if (!ew_Empty($this->file->Upload->Value)) {
+				$rsnew['file'] = ew_UploadFileNameEx(ew_UploadPathEx(TRUE, $this->file->UploadPath), $rsnew['file']); // Get new file name
+			}
+		}
+
+		// Call Row Inserting event
+		$rs = ($rsold == NULL) ? NULL : $rsold->fields;
+		$bInsertRow = $this->Row_Inserting($rs, $rsnew);
+		if ($bInsertRow) {
+			$conn->raiseErrorFn = $GLOBALS["EW_ERROR_FN"];
+			$AddRow = $this->Insert($rsnew);
+			$conn->raiseErrorFn = '';
+			if ($AddRow) {
+
+				// Get insert id if necessary
+				$this->id->setDbValue($conn->Insert_ID());
+				$rsnew['id'] = $this->id->DbValue;
+				if ($this->file->Visible && !$this->file->Upload->KeepFile) {
+					if (!ew_Empty($this->file->Upload->Value)) {
+						if (!$this->file->Upload->SaveToFile($this->file->UploadPath, $rsnew['file'], TRUE)) {
+							$this->setFailureMessage($Language->Phrase("UploadErrMsg7"));
+							return FALSE;
+						}
+					}
+				}
+			}
+		} else {
+			if ($this->getSuccessMessage() <> "" || $this->getFailureMessage() <> "") {
+
+				// Use the message, do nothing
+			} elseif ($this->CancelMessage <> "") {
+				$this->setFailureMessage($this->CancelMessage);
+				$this->CancelMessage = "";
+			} else {
+				$this->setFailureMessage($Language->Phrase("InsertCancelled"));
+			}
+			$AddRow = FALSE;
+		}
+		if ($AddRow) {
+
+			// Call Row Inserted event
+			$rs = ($rsold == NULL) ? NULL : $rsold->fields;
+			$this->Row_Inserted($rs, $rsnew);
+		}
+
+		// file
+		ew_CleanUploadTempPath($this->file, $this->file->Upload->Index);
+		return $AddRow;
+	}
+
+	// Set up master/detail based on QueryString
+	function SetUpMasterParms() {
+		$bValidMaster = FALSE;
+
+		// Get the keys for master table
+		if (isset($_GET[EW_TABLE_SHOW_MASTER])) {
+			$sMasterTblVar = $_GET[EW_TABLE_SHOW_MASTER];
+			if ($sMasterTblVar == "") {
+				$bValidMaster = TRUE;
+				$this->DbMasterFilter = "";
+				$this->DbDetailFilter = "";
+			}
+			if ($sMasterTblVar == "pratiche") {
+				$bValidMaster = TRUE;
+				if (@$_GET["fk_id"] <> "") {
+					$GLOBALS["pratiche"]->id->setQueryStringValue($_GET["fk_id"]);
+					$this->pratiche_id->setQueryStringValue($GLOBALS["pratiche"]->id->QueryStringValue);
+					$this->pratiche_id->setSessionValue($this->pratiche_id->QueryStringValue);
+					if (!is_numeric($GLOBALS["pratiche"]->id->QueryStringValue)) $bValidMaster = FALSE;
+				} else {
+					$bValidMaster = FALSE;
+				}
+			}
+		} elseif (isset($_POST[EW_TABLE_SHOW_MASTER])) {
+			$sMasterTblVar = $_POST[EW_TABLE_SHOW_MASTER];
+			if ($sMasterTblVar == "") {
+				$bValidMaster = TRUE;
+				$this->DbMasterFilter = "";
+				$this->DbDetailFilter = "";
+			}
+			if ($sMasterTblVar == "pratiche") {
+				$bValidMaster = TRUE;
+				if (@$_POST["fk_id"] <> "") {
+					$GLOBALS["pratiche"]->id->setFormValue($_POST["fk_id"]);
+					$this->pratiche_id->setFormValue($GLOBALS["pratiche"]->id->FormValue);
+					$this->pratiche_id->setSessionValue($this->pratiche_id->FormValue);
+					if (!is_numeric($GLOBALS["pratiche"]->id->FormValue)) $bValidMaster = FALSE;
+				} else {
+					$bValidMaster = FALSE;
+				}
+			}
+		}
+		if ($bValidMaster) {
+
+			// Save current master table
+			$this->setCurrentMasterTable($sMasterTblVar);
+
+			// Reset start record counter (new master key)
+			$this->StartRec = 1;
+			$this->setStartRecordNumber($this->StartRec);
+
+			// Clear previous master key from Session
+			if ($sMasterTblVar <> "pratiche") {
+				if ($this->pratiche_id->CurrentValue == "") $this->pratiche_id->setSessionValue("");
+			}
+		}
+		$this->DbMasterFilter = $this->GetMasterFilter(); // Get master filter
+		$this->DbDetailFilter = $this->GetDetailFilter(); // Get detail filter
+	}
+
+	// Set up Breadcrumb
+	function SetupBreadcrumb() {
+		global $Breadcrumb, $Language;
+		$Breadcrumb = new cBreadcrumb();
+		$url = substr(ew_CurrentUrl(), strrpos(ew_CurrentUrl(), "/")+1);
+		$Breadcrumb->Add("list", $this->TableVar, $this->AddMasterUrl("documentiagenzielist.php"), "", $this->TableVar, TRUE);
+		$PageId = ($this->CurrentAction == "C") ? "Copy" : "Add";
+		$Breadcrumb->Add("add", $PageId, $url);
+	}
+
+	// Setup lookup filters of a field
+	function SetupLookupFilters($fld, $pageId = null) {
+		$pageId = $pageId ?: $this->PageID;
+		switch ($fld->FldVar) {
+		case "x_tipologie_documenti_id":
+			$sSqlWrk = "";
+			$sSqlWrk = "SELECT `id` AS `LinkFld`, `titolo` AS `DispFld`, '' AS `Disp2Fld`, '' AS `Disp3Fld`, '' AS `Disp4Fld` FROM `tipologie_documenti`";
+			$sWhereWrk = "";
+			$this->tipologie_documenti_id->LookupFilters = array();
+			$lookuptblfilter = "`id` = 7 ";
+			ew_AddFilter($sWhereWrk, $lookuptblfilter);
+			$fld->LookupFilters += array("s" => $sSqlWrk, "d" => "", "f0" => '`id` = {filter_value}', "t0" => "19", "fn0" => "");
+			$sSqlWrk = "";
+			$this->Lookup_Selecting($this->tipologie_documenti_id, $sWhereWrk); // Call Lookup selecting
+			if ($sWhereWrk <> "") $sSqlWrk .= " WHERE " . $sWhereWrk;
+			if ($sSqlWrk <> "")
+				$fld->LookupFilters["s"] .= $sSqlWrk;
+			break;
+		}
+	}
+
+	// Setup AutoSuggest filters of a field
+	function SetupAutoSuggestFilters($fld, $pageId = null) {
+		$pageId = $pageId ?: $this->PageID;
+		switch ($fld->FldVar) {
+		}
+	}
+
+	// Page Load event
+	function Page_Load() {
+
+		//echo "Page Load";
+	}
+
+	// Page Unload event
+	function Page_Unload() {
+
+		//echo "Page Unload";
+	}
+
+	// Page Redirecting event
+	function Page_Redirecting(&$url) {
+
+		// Example:
+		//$url = "your URL";
+
+	}
+
+	// Message Showing event
+	// $type = ''|'success'|'failure'|'warning'
+	function Message_Showing(&$msg, $type) {
+		if ($type == 'success') {
+
+			//$msg = "your success message";
+		} elseif ($type == 'failure') {
+
+			//$msg = "your failure message";
+		} elseif ($type == 'warning') {
+
+			//$msg = "your warning message";
+		} else {
+
+			//$msg = "your message";
+		}
+	}
+
+	// Page Render event
+	function Page_Render() {
+
+		//echo "Page Render";
+	}
+
+	// Page Data Rendering event
+	function Page_DataRendering(&$header) {
+
+		// Example:
+		//$header = "your header";
+
+	}
+
+	// Page Data Rendered event
+	function Page_DataRendered(&$footer) {
+
+		// Example:
+		//$footer = "your footer";
+
+	}
+
+	// Form Custom Validate event
+	function Form_CustomValidate(&$CustomError) {
+
+		// Return error message in CustomError
+		return TRUE;
+	}
+}
+?>
+<?php ew_Header(FALSE) ?>
+<?php
+
+// Create page object
+if (!isset($documentiagenzie_add)) $documentiagenzie_add = new cdocumentiagenzie_add();
+
+// Page init
+$documentiagenzie_add->Page_Init();
+
+// Page main
+$documentiagenzie_add->Page_Main();
+
+// Global Page Rendering event (in userfn*.php)
+Page_Rendering();
+
+// Page Rendering event
+$documentiagenzie_add->Page_Render();
+?>
+<?php include_once "header.php" ?>
+<script type="text/javascript">
+
+// Form object
+var CurrentPageID = EW_PAGE_ID = "add";
+var CurrentForm = fdocumentiagenzieadd = new ew_Form("fdocumentiagenzieadd", "add");
+
+// Validate form
+fdocumentiagenzieadd.Validate = function() {
+	if (!this.ValidateRequired)
+		return true; // Ignore validation
+	var $ = jQuery, fobj = this.GetForm(), $fobj = $(fobj);
+	if ($fobj.find("#a_confirm").val() == "F")
+		return true;
+	var elm, felm, uelm, addcnt = 0;
+	var $k = $fobj.find("#" + this.FormKeyCountName); // Get key_count
+	var rowcnt = ($k[0]) ? parseInt($k.val(), 10) : 1;
+	var startcnt = (rowcnt == 0) ? 0 : 1; // Check rowcnt == 0 => Inline-Add
+	var gridinsert = $fobj.find("#a_list").val() == "gridinsert";
+	for (var i = startcnt; i <= rowcnt; i++) {
+		var infix = ($k[0]) ? String(i) : "";
+		$fobj.data("rowindex", infix);
+			felm = this.GetElements("x" + infix + "_file");
+			elm = this.GetElements("fn_x" + infix + "_file");
+			if (felm && elm && !ew_HasValue(elm))
+				return this.OnError(felm, "<?php echo ew_JsEncode2(str_replace("%s", $documentiagenzie->file->FldCaption(), $documentiagenzie->file->ReqErrMsg)) ?>");
+			elm = this.GetElements("x" + infix + "_data_documento");
+			if (elm && !ew_IsHidden(elm) && !ew_HasValue(elm))
+				return this.OnError(elm, "<?php echo ew_JsEncode2(str_replace("%s", $documentiagenzie->data_documento->FldCaption(), $documentiagenzie->data_documento->ReqErrMsg)) ?>");
+			elm = this.GetElements("x" + infix + "_data_documento");
+			if (elm && !ew_CheckDateDef(elm.value))
+				return this.OnError(elm, "<?php echo ew_JsEncode2($documentiagenzie->data_documento->FldErrMsg()) ?>");
+
+			// Fire Form_CustomValidate event
+			if (!this.Form_CustomValidate(fobj))
+				return false;
+	}
+
+	// Process detail forms
+	var dfs = $fobj.find("input[name='detailpage']").get();
+	for (var i = 0; i < dfs.length; i++) {
+		var df = dfs[i], val = df.value;
+		if (val && ewForms[val])
+			if (!ewForms[val].Validate())
+				return false;
+	}
+	return true;
+}
+
+// Form_CustomValidate event
+fdocumentiagenzieadd.Form_CustomValidate = 
+ function(fobj) { // DO NOT CHANGE THIS LINE!
+
+ 	// Your custom validation code here, return false if invalid. 
+ 	return true;
+ }
+
+// Use JavaScript validation or not
+<?php if (EW_CLIENT_VALIDATE) { ?>
+fdocumentiagenzieadd.ValidateRequired = true;
+<?php } else { ?>
+fdocumentiagenzieadd.ValidateRequired = false; 
+<?php } ?>
+
+// Dynamic selection lists
+fdocumentiagenzieadd.Lists["x_tipologie_documenti_id"] = {"LinkField":"x_id","Ajax":true,"AutoFill":false,"DisplayFields":["x_titolo","","",""],"ParentFields":[],"ChildFields":[],"FilterFields":[],"Options":[],"Template":"","LinkTable":"tipologie_documenti"};
+
+// Form object for search
+</script>
+<script type="text/javascript">
+
+// Write your client script here, no need to add script tags.
+</script>
+<?php if (!$documentiagenzie_add->IsModal) { ?>
+<div class="ewToolbar">
+<?php $Breadcrumb->Render(); ?>
+<?php echo $Language->SelectionForm(); ?>
+<div class="clearfix"></div>
+</div>
+<?php } ?>
+<?php $documentiagenzie_add->ShowPageHeader(); ?>
+<?php
+$documentiagenzie_add->ShowMessage();
+?>
+<form name="fdocumentiagenzieadd" id="fdocumentiagenzieadd" class="<?php echo $documentiagenzie_add->FormClassName ?>" action="<?php echo ew_CurrentPage() ?>" method="post">
+<?php if ($documentiagenzie_add->CheckToken) { ?>
+<input type="hidden" name="<?php echo EW_TOKEN_NAME ?>" value="<?php echo $documentiagenzie_add->Token ?>">
+<?php } ?>
+<input type="hidden" name="t" value="documentiagenzie">
+<input type="hidden" name="a_add" id="a_add" value="A">
+<?php if ($documentiagenzie_add->IsModal) { ?>
+<input type="hidden" name="modal" value="1">
+<?php } ?>
+<?php if ($documentiagenzie->getCurrentMasterTable() == "pratiche") { ?>
+<input type="hidden" name="<?php echo EW_TABLE_SHOW_MASTER ?>" value="pratiche">
+<input type="hidden" name="fk_id" value="<?php echo $documentiagenzie->pratiche_id->getSessionValue() ?>">
+<?php } ?>
+<div>
+<?php if ($documentiagenzie->tipologie_documenti_id->Visible) { // tipologie_documenti_id ?>
+	<div id="r_tipologie_documenti_id" class="form-group">
+		<label id="elh_documentiagenzie_tipologie_documenti_id" for="x_tipologie_documenti_id" class="col-sm-2 control-label ewLabel"><?php echo $documentiagenzie->tipologie_documenti_id->FldCaption() ?></label>
+		<div class="col-sm-10"><div<?php echo $documentiagenzie->tipologie_documenti_id->CellAttributes() ?>>
+<span id="el_documentiagenzie_tipologie_documenti_id">
+<select data-table="documentiagenzie" data-field="x_tipologie_documenti_id" data-value-separator="<?php echo $documentiagenzie->tipologie_documenti_id->DisplayValueSeparatorAttribute() ?>" id="x_tipologie_documenti_id" name="x_tipologie_documenti_id"<?php echo $documentiagenzie->tipologie_documenti_id->EditAttributes() ?>>
+<?php echo $documentiagenzie->tipologie_documenti_id->SelectOptionListHtml("x_tipologie_documenti_id") ?>
+</select>
+<input type="hidden" name="s_x_tipologie_documenti_id" id="s_x_tipologie_documenti_id" value="<?php echo $documentiagenzie->tipologie_documenti_id->LookupFilterQuery() ?>">
+</span>
+<?php echo $documentiagenzie->tipologie_documenti_id->CustomMsg ?></div></div>
+	</div>
+<?php } ?>
+<?php if ($documentiagenzie->descrizione->Visible) { // descrizione ?>
+	<div id="r_descrizione" class="form-group">
+		<label id="elh_documentiagenzie_descrizione" for="x_descrizione" class="col-sm-2 control-label ewLabel"><?php echo $documentiagenzie->descrizione->FldCaption() ?></label>
+		<div class="col-sm-10"><div<?php echo $documentiagenzie->descrizione->CellAttributes() ?>>
+<span id="el_documentiagenzie_descrizione">
+<input type="text" data-table="documentiagenzie" data-field="x_descrizione" name="x_descrizione" id="x_descrizione" size="30" maxlength="255" placeholder="<?php echo ew_HtmlEncode($documentiagenzie->descrizione->getPlaceHolder()) ?>" value="<?php echo $documentiagenzie->descrizione->EditValue ?>"<?php echo $documentiagenzie->descrizione->EditAttributes() ?>>
+</span>
+<?php echo $documentiagenzie->descrizione->CustomMsg ?></div></div>
+	</div>
+<?php } ?>
+<?php if ($documentiagenzie->file->Visible) { // file ?>
+	<div id="r_file" class="form-group">
+		<label id="elh_documentiagenzie_file" class="col-sm-2 control-label ewLabel"><?php echo $documentiagenzie->file->FldCaption() ?><?php echo $Language->Phrase("FieldRequiredIndicator") ?></label>
+		<div class="col-sm-10"><div<?php echo $documentiagenzie->file->CellAttributes() ?>>
+<span id="el_documentiagenzie_file">
+<div id="fd_x_file">
+<span title="<?php echo $documentiagenzie->file->FldTitle() ? $documentiagenzie->file->FldTitle() : $Language->Phrase("ChooseFile") ?>" class="btn btn-default btn-sm fileinput-button ewTooltip<?php if ($documentiagenzie->file->ReadOnly || $documentiagenzie->file->Disabled) echo " hide"; ?>">
+	<span><?php echo $Language->Phrase("ChooseFileBtn") ?></span>
+	<input type="file" title=" " data-table="documentiagenzie" data-field="x_file" name="x_file" id="x_file"<?php echo $documentiagenzie->file->EditAttributes() ?>>
+</span>
+<input type="hidden" name="fn_x_file" id= "fn_x_file" value="<?php echo $documentiagenzie->file->Upload->FileName ?>">
+<input type="hidden" name="fa_x_file" id= "fa_x_file" value="0">
+<input type="hidden" name="fs_x_file" id= "fs_x_file" value="255">
+<input type="hidden" name="fx_x_file" id= "fx_x_file" value="<?php echo $documentiagenzie->file->UploadAllowedFileExt ?>">
+<input type="hidden" name="fm_x_file" id= "fm_x_file" value="<?php echo $documentiagenzie->file->UploadMaxFileSize ?>">
+</div>
+<table id="ft_x_file" class="table table-condensed pull-left ewUploadTable"><tbody class="files"></tbody></table>
+</span>
+<?php echo $documentiagenzie->file->CustomMsg ?></div></div>
+	</div>
+<?php } ?>
+<?php if ($documentiagenzie->data_documento->Visible) { // data_documento ?>
+	<div id="r_data_documento" class="form-group">
+		<label id="elh_documentiagenzie_data_documento" for="x_data_documento" class="col-sm-2 control-label ewLabel"><?php echo $documentiagenzie->data_documento->FldCaption() ?><?php echo $Language->Phrase("FieldRequiredIndicator") ?></label>
+		<div class="col-sm-10"><div<?php echo $documentiagenzie->data_documento->CellAttributes() ?>>
+<span id="el_documentiagenzie_data_documento">
+<input type="text" data-table="documentiagenzie" data-field="x_data_documento" name="x_data_documento" id="x_data_documento" size="30" maxlength="255" placeholder="<?php echo ew_HtmlEncode($documentiagenzie->data_documento->getPlaceHolder()) ?>" value="<?php echo $documentiagenzie->data_documento->EditValue ?>"<?php echo $documentiagenzie->data_documento->EditAttributes() ?>>
+<?php if (!$documentiagenzie->data_documento->ReadOnly && !$documentiagenzie->data_documento->Disabled && !isset($documentiagenzie->data_documento->EditAttrs["readonly"]) && !isset($documentiagenzie->data_documento->EditAttrs["disabled"])) { ?>
+<script type="text/javascript">
+ew_CreateCalendar("fdocumentiagenzieadd", "x_data_documento", 0);
+</script>
+<?php } ?>
+</span>
+<?php echo $documentiagenzie->data_documento->CustomMsg ?></div></div>
+	</div>
+<?php } ?>
+</div>
+<?php if (strval($documentiagenzie->pratiche_id->getSessionValue()) <> "") { ?>
+<input type="hidden" name="x_pratiche_id" id="x_pratiche_id" value="<?php echo ew_HtmlEncode(strval($documentiagenzie->pratiche_id->getSessionValue())) ?>">
+<?php } ?>
+<?php if (!$documentiagenzie_add->IsModal) { ?>
+<div class="form-group">
+	<div class="col-sm-offset-2 col-sm-10">
+<button class="btn btn-primary ewButton" name="btnAction" id="btnAction" type="submit"><?php echo $Language->Phrase("AddBtn") ?></button>
+<button class="btn btn-default ewButton" name="btnCancel" id="btnCancel" type="button" data-href="<?php echo $documentiagenzie_add->getReturnUrl() ?>"><?php echo $Language->Phrase("CancelBtn") ?></button>
+	</div>
+</div>
+<?php } ?>
+</form>
+<script type="text/javascript">
+fdocumentiagenzieadd.Init();
+</script>
+<?php
+$documentiagenzie_add->ShowPageFooter();
+if (EW_DEBUG_ENABLED)
+	echo ew_DebugMsg();
+?>
+<script type="text/javascript">
+
+// Write your table-specific startup script here
+// document.write("page loaded");
+
+</script>
+<?php include_once "footer.php" ?>
+<?php
+$documentiagenzie_add->Page_Terminate();
+?>

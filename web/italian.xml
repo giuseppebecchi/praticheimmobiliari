@@ -1,0 +1,1114 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<ew-language date="2016/8/4" version="13.0.0" id="it" name="Italian" desc="Italian" author="e.World Technology Ltd.">
+  <!-- 
+	*** Important Notes:
+	1. Language ID should follow: https://developers.google.com/recaptcha/docs/language,
+	2. Locale settings are placed in a separate locale files under the "locales" folder,
+	3. Locale files must be named with language ID of language file (and converted to lowercase), e.g. en.json,
+	4. Locale files are ALWAYS used, regardless of whether the project is single language or multiple language.
+-->
+  <global>
+    <phrase id="actiondeleted" value="Cancellato" />
+    <phrase id="actioninserted" value="Inserito" />
+    <phrase id="actioninsertedgridadd" value="Inserito (tramite griglia)" />
+    <phrase id="actionupdated" value="Aggiornato" />
+    <phrase id="actionupdatedgridedit" value="Aggiornato (tramite griglia)" />
+    <phrase id="actionupdatedmultiupdate" value="Aggiornato (Aggiornamento multiplo)" />
+    <phrase id="activateaccount" value="Il tuo account è stato attivato" />
+    <phrase id="activatefailed" value="Attivazione fallita" />
+    <phrase id="add" value="Aggiungi" />
+    <phrase id="addblankrow" value="Aggiungi riga vuota" class="glyphicon glyphicon-plus ewIcon" />
+    <!-- v11 -->
+    <phrase id="addbtn" value="Aggiungi" />
+    <phrase id="addlink" value="Aggiungi" class="glyphicon glyphicon-plus ewIcon" />
+    <!-- v11 -->
+    <phrase id="addmasterdetaillink" value="Aggiungi Master/Detail" class="icon-md-add ewIcon" />
+    <!-- v11 -->
+    <phrase id="addsuccess" value="Inserimento eseguito" />
+    <phrase id="advancedsearch" value="Ricerca avanzata" />
+    <!-- v11 -->
+    <phrase id="advancedsearchbtn" value="Ricerca avanzata" class="icon-advanced-search ewIcon" />
+    <!-- v11 -->
+    <phrase id="allrecords" value="Tutti" />
+    <phrase id="allword" value="Tutte le parole" />
+    <phrase id="alwaysask" value="Chiedi sempre nome utente e password" />
+    <phrase id="anyword" value="Qualsiasi parola" />
+    <phrase id="audittrailautologin" value="AutoLogin" />
+    <phrase id="audittrailfailedattempt" value="Tentativo fallito: %n" />
+    <phrase id="audittrailuserloggedin" value="Utente già connesso" />
+    <phrase id="audittrailpasswordexpired" value="Password scaduta" />
+    <phrase id="audittraillogin" value="Login" />
+    <phrase id="audittraillogout" value="Logout" />
+    <phrase id="autologin" value="Login automatico fino al Logout esplicito" />
+    <phrase id="average" value="Media" />
+    <phrase id="backtolist" value="Torna alla lista" />
+    <phrase id="backtologin" value="Torna alla pagina di Login" />
+    <phrase id="backtomasterrecordpage" value="Torna alla tabella principale" />
+    <phrase id="batchdeletebegin" value="*** Cancellazione batch iniziata ***" />
+    <phrase id="batchdeleterollback" value="*** Rollback cancellazione batch in corso ***" />
+    <phrase id="batchdeletesuccess" value="*** Cancellazione batch conclusa ***" />
+    <phrase id="batchinsertbegin" value="*** Inserimento batch iniziato ***" />
+    <phrase id="batchinsertrollback" value="*** Rollback inserimento batch in corso ***" />
+    <phrase id="batchinsertsuccess" value="*** Inserimento batch concluso ***" />
+    <phrase id="batchupdatebegin" value="*** Aggiornamento batch iniziato ***" />
+    <phrase id="batchupdaterollback" value="*** Rollback aggiornamento batch in corso ***" />
+    <phrase id="batchupdatesuccess" value="*** Aggiornamento batch concluso ***" />
+    <phrase id="buttonactions" value="Azioni" class="icon-options ewIcon" />
+    <!-- v11 -->
+    <phrase id="buttonaddedit" value="Aggiungi/Modifica" class="icon-addedit ewIcon" />
+    <!-- v11 -->
+    <phrase id="buttondetails" value="Master/Detail" class="icon-master-detail ewIcon" />
+    <!-- v11 -->
+    <phrase id="buttonexport" value="Esporta" class="icon-export ewIcon" />
+    <!-- v11 -->
+    <phrase id="buttonlistoptions" value="Opzioni" class="icon-options ewIcon" />
+    <!-- v11 -->
+    <phrase id="buttonsearch" value="Cerca" class="icon-search ewIcon" />
+    <!-- v11 -->
+    <phrase id="cancelbtn" value="Annulla" />
+    <phrase id="cancellink" value="Annulla" class="glyphicon glyphicon-remove ewIcon" />
+    <!-- v11 -->
+    <phrase id="changepwd" value="Cambio Password" />
+    <phrase id="changepwdpage" value="Cambio Password" />
+    <phrase id="changepwdbtn" value="Cambia" />
+    <phrase id="choosefilebtn" value="Scegli..." />
+    <!-- v11 -->
+    <phrase id="choosefile" value="Scegli file" />
+    <!-- v11 -->
+    <phrase id="choosefiles" value="Scegli file" />
+    <!-- v11 -->
+    <phrase id="clickrecaptcha" value="Clicca reCAPTCHA" client="1" />
+    <!-- v12 -->
+    <phrase id="confirm" value="Conferma" />
+    <phrase id="confirmbtn" value="Conferma" />
+    <phrase id="confirmcancel" value="Vuoi annullare?" client="1" />
+    <!-- v12 -->
+    <phrase id="confirmpassword" value="Conferma Password" />
+    <phrase id="conflictcancellink" value="Annulla" />
+    <phrase id="lightboxtitle" value=" " client="1" />
+    <!-- v11 -->
+    <phrase id="lightboxcurrent" value="immagine {current} di {total}" client="1" />
+    <!-- Note: DO NOT translate "{current}" and "{total}" -->
+    <!-- v11 -->
+    <phrase id="lightboxprevious" value="Precedente" client="1" />
+    <!-- v11 -->
+    <phrase id="lightboxnext" value="Successivo" client="1" />
+    <!-- v11 -->
+    <phrase id="lightboxclose" value="Chiudi" client="1" />
+    <!-- v11 -->
+    <phrase id="lightboxxhrerror" value="Impossibile caricare questo contenuto." client="1" />
+    <!-- v11 -->
+    <phrase id="lightboximgerror" value="Impossibile caricare questa immagine." client="1" />
+    <!-- v11 -->
+    <phrase id="copy" value="Copia" />
+    <phrase id="copylink" value="Copia" class="icon-copy ewIcon" />
+    <!-- v11 -->
+    <phrase id="count" value="Conteggio" />
+    <phrase id="countselected" value="%s selected" client="1" />
+    <!-- v12 -->
+    <phrase id="currentpassword" value="Password corrente: " client="1" />
+    <!-- v12 -->
+    <phrase id="customactioncompleted" value="'%s' completato" />
+    <phrase id="customactioncancelled" value="'%s' annullato" />
+    <phrase id="customactionfailed" value="'%s' fallito" />
+    <!-- v12 -->
+    <phrase id="customactionnotallowed" value="'%s' non consentito" />
+    <!-- v12 -->
+    <phrase id="customview" value="VISTA PERSONALIZZATA" />
+    <phrase id="delete" value="Cancella" />
+    <phrase id="deletebtn" value="Cancella" />
+    <phrase id="deletecancelled" value="Cancellazione annullata" />
+    <phrase id="deleteconfirmmsg" value="Cancellare i record selezionati?" client="1" />
+    <phrase id="deletefilter" value="Cancella filtro" />
+    <!-- v12 -->
+    <phrase id="deletefilterconfirm" value="Cancellare il filtro %s?" client="1" />
+    <!-- v12 -->
+    <phrase id="deletelink" value="Cancella" class="glyphicon glyphicon-trash ewIcon" />
+    <!-- v11 -->
+    <phrase id="deleteselectedlink" value="Cancella gli oggetti selezionati" class="glyphicon glyphicon-trash ewIcon" />
+    <!-- v11 -->
+    <phrase id="deletesuccess" value="Cancellazione eseguita" />
+    <phrase id="detaillink" value="" />
+    <phrase id="detailcount" value="&lt;span dir='ltr'&gt;(%c)&lt;/span&gt;" />
+    <!-- v11 -->
+    <phrase id="masterdetailcopylink" value="Copia Master/Detail" class="icon-md-copy ewIcon" />
+    <!-- v11 -->
+    <phrase id="masterdetaileditlink" value="Modifica Master/Detail" class="icon-md-edit ewIcon" />
+    <!-- v11 -->
+    <phrase id="masterdetaillistlink" value="Lista Detail" class="icon-table ewIcon" />
+    <!-- v11 -->
+    <phrase id="masterdetailviewlink" value="Vista Master/Detail" class="icon-md-view ewIcon" />
+    <!-- v11 -->
+    <phrase id="dupindex" value="Valore duplicato '%v' per indice univoco '%f'" />
+    <phrase id="dupkey" value="Chiave primaria duplicata: '%f'" />
+    <phrase id="edit" value="Modifica" />
+    <phrase id="editlink" value="Modifica" class="icon-edit ewIcon" />
+    <!-- v11 -->
+    <phrase id="enterfiltername" value="Inserire nome filtro" client="1" />
+    <!-- v12 -->
+    <phrase id="enternewpassword" value="Inserire nuova password" client="1" />
+    <phrase id="enteroldpassword" value="Inserire vecchia password" client="1" />
+    <phrase id="enterpassword" value="Inserire password" client="1" />
+    <phrase id="enterpwd" value="Inserire password" client="1" />
+    <phrase id="enterrequiredfield" value="Inserire campo richiesto - %s" />
+    <!-- v11 -->
+    <phrase id="entersearchcriteria" value="Inserire i criteri di ricerca" />
+    <phrase id="enterusername" value="Inserire nome utente" client="1" />
+    <phrase id="entervalidatecode" value="Inserire il codice di convalida indicato" client="1" />
+    <!-- v11 -->
+    <phrase id="entersenderemail" value="Inserire il mittente dell'email" client="1" />
+    <phrase id="enterpropersenderemail" value="Superato il numero massimo di mittenti o indirizzo email errato" client="1" />
+    <phrase id="enterrecipientemail" value="Inserire email del destinatario" client="1" />
+    <phrase id="enterproperrecipientemail" value="Superato il numero massimo di destinatari o indirizzo email errato" client="1" />
+    <phrase id="enterproperccemail" value="Superato il numero massimo di destinatari cc o indirizzo email errato" client="1" />
+    <phrase id="enterproperbccemail" value="Superato il numero massimo di destinatari bcc o indirizzo email errato" client="1" />
+    <phrase id="entersubject" value="Inserire l'oggetto" client="1" />
+    <phrase id="emailformsender" value="Da" />
+    <phrase id="emailformrecipient" value="A" />
+    <phrase id="emailformcc" value="Cc" />
+    <phrase id="emailformbcc" value="Bcc" />
+    <phrase id="emailformsubject" value="Oggetto" />
+    <phrase id="emailformmessage" value="Messaggio" />
+    <phrase id="emailformcontenttype" value="Invia come" />
+    <phrase id="emailformcontenttypeurl" value="URL" />
+    <phrase id="emailformcontenttypehtml" value="HTML" />
+    <phrase id="enteruid" value="Inserire user ID" client="1" />
+    <phrase id="entervalidemail" value="Inserire un indirizzo email valido" client="1" />
+    <phrase id="exactphrase" value="Frase esatta" />
+    <phrase id="exceedmaxretry" value="Superato il numero massimo di tentativi di login. Account bloccato. Riprova tra %t minuti" />
+    <phrase id="exceedmaxemailexport" value="Superato il numero massimo di email esportate. Riprova più tardi" />
+    <phrase id="exporttocsv" value="Esporta in CSV" class="icon-csv ewIcon" />
+    <!-- v11 -->
+    <phrase id="exporttocsvtext" value="CSV" />
+    <phrase id="exporttoemail" value="Email" class="icon-email ewIcon" />
+    <!-- v11 -->
+    <phrase id="exporttoemailtext" value="Email" client="1" />
+    <phrase id="exporttoexcel" value="Esporta in Excel" class="icon-excel ewIcon" />
+    <!-- v11 -->
+    <phrase id="exporttoexceltext" value="Excel" />
+    <phrase id="exporttohtml" value="Esporta in HTML" class="icon-html ewIcon" />
+    <!-- v11 -->
+    <phrase id="exporttohtmltext" value="HTML" />
+    <phrase id="exporttopdf" value="Esporta in PDF" class="icon-pdf ewIcon" />
+    <!-- v11 -->
+    <phrase id="exporttopdftext" value="PDF" />
+    <phrase id="exporttoword" value="Esporta in Word" class="icon-word ewIcon" />
+    <!-- v11 -->
+    <phrase id="exporttowordtext" value="Word" />
+    <phrase id="exporttoxml" value="Esporta in XML" class="icon-xml ewIcon" />
+    <!-- v11 -->
+    <phrase id="exporttoxmltext" value="XML" />
+    <phrase id="failedtosendmail" value="Invio email fallito. " />
+    <phrase id="fieldname" value="Nome campo" />
+    <phrase id="fieldrequiredindicator" value="&lt;span class=&quot;ewRequired&quot;&gt;&amp;nbsp;*&lt;/span&gt;" />
+    <phrase id="filenotfound" value="File non trovato" />
+    <!-- *** characters need to be supported by EW_TMP_IMAGE_FONT *** -->
+    <phrase id="filter" value="Filtro" />
+    <!-- v12 -->
+    <phrase id="filtername" value="Nome filtro" client="1" />
+    <!-- v12 -->
+    <phrase id="filters" value="Filtri" class="icon-filter ewIcon" />
+    <!-- v12 -->
+    <phrase id="overwritebtn" value="Sovrascrivi" />
+    <phrase id="overwritelink" value="Sovrascrivi" />
+    <phrase id="forgotpwd" value="Password dimenticata" />
+    <phrase id="goback" value="Indietro" />
+    <phrase id="gridaddcancelled" value="Inserimento in griglia annullato" />
+    <!-- v11 -->
+    <phrase id="gridaddlink" value="Inserimento in griglia" class="icon-grid-add ewIcon" />
+    <!-- v11 -->
+    <phrase id="gridcancellink" value="Annulla" class="glyphicon glyphicon-remove ewIcon" />
+    <!-- v11 -->
+    <phrase id="grideditcancelled" value="Modifica in griglia annullata" />
+    <!-- v11 -->
+    <phrase id="grideditlink" value="Modifica in griglia" class="icon-grid-edit ewIcon" />
+    <!-- v11 -->
+    <phrase id="gridinsertlink" value="Inserisci" class="glyphicon glyphicon-ok ewIcon" />
+    <!-- v11 -->
+    <phrase id="gridsavelink" value="Salva" class="glyphicon glyphicon-ok ewIcon" />
+    <!-- v11 -->
+    <phrase id="highlight" value="Evidenzia" />
+    <!-- v11 -->
+    <phrase id="highlightbtn" value="Evidenzia" class="icon-highlight ewIcon" />
+    <!-- v11 -->
+    <phrase id="homepage" value="Home" class="glyphicon glyphicon-home ewIcon" />
+    <!-- v11 -->
+    <phrase id="incorrectcreditcard" value="Numero di carta di credito non valido" />
+    <phrase id="incorrectdateymd" value="Formato data errato, formato = yyyy%smm%sdd" />
+    <phrase id="incorrectdatemdy" value="Formato data errato, formato = mm%sdd%syyyy" />
+    <phrase id="incorrectdatedmy" value="Formato data errato, formato = dd%smm%syyyy" />
+    <phrase id="incorrectshortdateymd" value="Formato data errato, formato = yy%smm%sdd" />
+    <phrase id="incorrectshortdatemdy" value="Formato data errato, formato = mm%sdd%syy" />
+    <phrase id="incorrectshortdatedmy" value="Formato data errato, formato = dd%smm%syy" />
+    <phrase id="incorrectemail" value="Email errata" client="1" />
+    <phrase id="incorrectfield" value="Campo errato" client="1" />
+    <phrase id="incorrectfloat" value="Numero in virgola mobile errato" client="1" />
+    <phrase id="incorrectguid" value="GUID errato" client="1" />
+    <phrase id="incorrectinteger" value="Numero intero errato" client="1" />
+    <phrase id="incorrectphone" value="Numero di telefono errato" client="1" />
+    <phrase id="incorrectregexp" value="Espressione regolare non corrispondente" client="1" />
+    <phrase id="incorrectrange" value="Il numero deve essere compreso tra %1 e %2" client="1" />
+    <phrase id="incorrectssn" value="Numero di assistenza sociale errato" client="1" />
+    <phrase id="incorrecttime" value="Orario errato (hh:mm:ss)" client="1" />
+    <phrase id="incorrectzip" value="CAP errato" client="1" />
+    <phrase id="inlineaddlink" value="Inserisci in linea" class="icon-inline-add ewIcon" />
+    <!-- v11 -->
+    <phrase id="inlinecopylink" value="Copia in linea" class="icon-inline-copy ewIcon" />
+    <!-- v11 -->
+    <phrase id="inlineeditlink" value="Modifica in linea" class="icon-inline-edit ewIcon" />
+    <!-- v11 -->
+    <phrase id="insertcancelled" value="Inserimento annullato" />
+    <phrase id="insertfailed" value="Inserimento fallito" client="1" />
+    <phrase id="insertlink" value="Insert" class="glyphicon glyphicon-ok ewIcon" />
+    <!-- v11 -->
+    <phrase id="insertsuccess" value="Inserimento eseguito" />
+    <phrase id="invalidemail" value="Email non valida" />
+    <phrase id="invalidfield" value="Campo non valido" />
+    <phrase id="invalidkeyvalue" value="Valore chiave non valido" />
+    <phrase id="invalidrecord" value="Record non valido. Chiave nulla" client="1" />
+    <phrase id="invalidpostrequest" value="Richiesta POST non valida" />
+    <!-- v11 -->
+    <phrase id="invalidparameter" value="Parametro non valido" />
+    <phrase id="invalidpassword" value="Password non valida" />
+    <phrase id="invalidnewpassword" value="Nuova Password non valida" />
+    <phrase id="invaliduidpwd" value="Utente o password non validi" />
+    <phrase id="keep" value="Mantieni" />
+    <phrase id="language" value="Lingua" />
+    <phrase id="listactionbutton" value="Azioni" class="icon-user ewIcon" />
+    <!-- v12 -->
+    <phrase id="loading" value="Caricamento..." client="1" />
+    <phrase id="login" value="Login" />
+    <phrase id="logincancelled" value="Login annullato" />
+    <phrase id="loginoptions" value="Opzioni" />
+    <!-- v11 -->
+    <phrase id="loginpage" value="Login" />
+    <phrase id="logout" value="Logout" />
+    <phrase id="masterrecord" value="Master Record: " />
+    <phrase id="maxfilesize" value="Dimensione massima del file (%s bytes) superata." client="1" />
+    <phrase id="messageok" value="OK" client="1" />
+    <phrase id="mismatchpassword" value="Password non corrispondente" client="1" />
+    <phrase id="missinglookuptablename" value="Nome tabella di lookup mancante" />
+    <phrase id="missingdisplayfieldname" value="Nome del campo da visualizzare mancante" />
+    <phrase id="missingdisplayfieldvalue" value="Valore del campo da visualizzare mancante" />
+    <phrase id="missinguserlevelid" value="ID livello utente mancante" />
+    <phrase id="missinguserlevelname" value="Nome livello utente mancante" />
+    <phrase id="mobilemenu" value="Menu" />
+    <phrase id="multiplemasterdetails" value="Master/Detail" class="icon-master-detail ewIcon" />
+    <!-- v11 -->
+    <phrase id="new" value="Nuovo" />
+    <phrase id="newpassword" value="Nuova Password" />
+    <phrase id="newvalue" value="Nuovo valore" />
+    <!-- v12 -->
+    <phrase id="next" value="Successivo" client="1" />
+    <!-- v12 -->
+    <phrase id="noaddrecord" value="Nessun record da aggiungere" client="1" />
+    <phrase id="nofieldselected" value="Nessun campo selezionato per l'aggiornamento" client="1" />
+    <phrase id="nopermission" value="Non hai i permessi per accedere alla pagina." />
+    <phrase id="noaddpermission" value="Non hai i permessi per aggiungere record." />
+    <phrase id="nodeletepermission" value="Non hai i permessi per cancellare record." />
+    <phrase id="noeditpermission" value="Non hai i permessi per modificare record." />
+    <phrase id="norecord" value="Nessun record" />
+    <phrase id="norecordforkey" value="Nessun record trovato per la chiave = " />
+    <phrase id="norecordselected" value="Nessun record selezionato" client="1" />
+    <phrase id="notablegenerated" value="Nessuna tabella generata" />
+    <phrase id="nouserlevel" value="Nessuna impostazione del livello utente." />
+    <phrase id="of" value="di" />
+    <phrase id="old" value="vecchio" />
+    <phrase id="oldpassword" value="Vecchia Password" />
+    <phrase id="optionalreadyexist" value="Opzione esistente" />
+    <phrase id="page" value="Pagina" />
+    <phrase id="pagerfirst" value="Primo" />
+    <phrase id="pagerlast" value="Ultimo" />
+    <phrase id="pagernext" value="Successivo" />
+    <phrase id="pagerprevious" value="Precedente" />
+    <phrase id="password" value="Password" />
+    <phrase id="passwordmask" value="********" />
+    <!-- v12 -->
+    <phrase id="passwordrequest" value="Richiesta password" />
+    <phrase id="passwordchanged" value="Password cambiata" />
+    <phrase id="passwordexpired" value="Password scaduta. Cambiare password." />
+    <phrase id="passwordstrength" value="Forza: %p" client="1" />
+    <!-- v12 -->
+    <phrase id="passwordtoosimple" value="Password troppo semplice" client="1" />
+    <!-- v12 -->
+    <phrase id="generatepassword" value="Genera password" class="glyphicon glyphicon-flash ewIcon" />
+    <!-- v12 -->
+    <phrase id="permission" value="Permessi" class="icon-user ewIcon" />
+    <!-- v11 -->
+    <phrase id="permissionaddcopy" value="Aggiungi/Copia" />
+    <phrase id="permissiondelete" value="Cancella" />
+    <phrase id="permissionedit" value="Modifica" />
+    <phrase id="permissionlistsearchview" value="Elenco/Cerca/Vista" />
+    <phrase id="permissionlist" value="Elenco" />
+    <phrase id="permissionsearch" value="Cerca" />
+    <phrase id="permissionview" value="Vista" />
+    <phrase id="pickdate" value="Selezionare una data" />
+    <phrase id="pleaseselect" value="Selezionare" client="1" />
+    <!-- v12 -->
+    <phrase id="pleasewait" value="Attendere..." client="1" />
+    <phrase id="primarykeyunspecified" value="Chiave primaria non specificata" />
+    <phrase id="printerfriendly" value="Stampante" class="icon-print ewIcon" />
+    <!-- v11 -->
+    <phrase id="printerfriendlytext" value="Stampante" />
+    <phrase id="prev" value="Prec" client="1" />
+    <!-- v12 -->
+    <phrase id="pwdemailsent" value="Password inviata per email" />
+    <phrase id="resetpwdemailsent" value="Inviata email di reset della password" />
+    <phrase id="quicksearch" value="Ricerca veloce" />
+    <phrase id="quicksearchbtn" value="Cerca" />
+    <phrase id="quicksearchauto" value="Auto" client="1" />
+    <!-- v11 -->
+    <phrase id="quicksearchautoshort" value="" client="1" />
+    <!-- v11 -->
+    <phrase id="quicksearchall" value="Tutte le parole" client="1" />
+    <!-- v11 -->
+    <phrase id="quicksearchallshort" value="Tutto" client="1" />
+    <!-- v11 -->
+    <phrase id="quicksearchany" value="Qualsiasi parola" client="1" />
+    <!-- v11 -->
+    <phrase id="quicksearchanyshort" value="Qualsiasi" client="1" />
+    <!-- v11 -->
+    <phrase id="quicksearchexact" value="Corrispondenza esatta" client="1" />
+    <!-- v11 -->
+    <phrase id="quicksearchexactshort" value="Esatta" client="1" />
+    <!-- v11 -->
+    <phrase id="record" value="Record" />
+    <phrase id="recordchangedbyotheruser" value="I dati sono stati modificati da un altro utente. Fare clic su [Aggiorna] per visualizzare i dati modificati (i dati nel form saranno sovrascritti) o fare clic su [Sovrascrivi] per sovrascrivere i dati modificati." />
+    <phrase id="recorddeleted" value="record cancellati" />
+    <phrase id="recordinserted" value="record inseriti" />
+    <phrase id="recordupdated" value="record aggiornati" />
+    <phrase id="recordsperpage" value="Dimensione pagina" />
+    <phrase id="register" value="Registrazione" />
+    <phrase id="registerbtn" value="Registrazione" />
+    <phrase id="registersuccess" value="Registrazione eseguita" />
+    <phrase id="registersuccessactivate" value="Registrazione eseguita. Una email è stata inviata al tuo indirizzo, clicca sul link presente nella email per attivare il tuo account." />
+    <phrase id="registerpage" value="Registrazione" />
+    <phrase id="relatedrecordrequired" value="Impossibile aggiungere o aggiornare record perchè la chiave esterna non esiste nella tabella master '%t'" />
+    <phrase id="relatedrecordexists" value="Impossibile cancellare il record perchè esiste un record collegato nella tabella detail '%t'" />
+    <phrase id="reloadbtn" value="Ricarica" />
+    <phrase id="reloadlink" value="Ricarica" />
+    <phrase id="rememberme" value="Ricordami" />
+    <phrase id="remove" value="Rimuovi" />
+    <phrase id="replace" value="Sostituisci" />
+    <phrase id="report" value="Report" />
+    <phrase id="requestpwdpage" value="Richiesta password" />
+    <phrase id="reset" value="Reset" />
+    <phrase id="resendregisteremailbtn" value="Reinvio email di registrazione" />
+    <!-- v12 -->
+    <phrase id="resendregisteremailsuccess" value="Email di registrazione per '%u' è stata reinviata" />
+    <!-- v12 -->
+    <phrase id="resendregisteremailfailure" value="Reinvio email di registrazione per '%u' fallito" />
+    <!-- v12 -->
+    <phrase id="resetconcurrentuserbtn" value="Reset sessione utente concorrente" />
+    <!-- v12 -->
+    <phrase id="resetconcurrentusersuccess" value="Sessione di '%u' resettata" />
+    <!-- v12 -->
+    <phrase id="resetconcurrentuserfailure" value="Reset della sessione di '%u' fallito" />
+    <!-- v12 -->
+    <phrase id="resetloginretrybtn" value="Reset del numero di tentativi di login" />
+    <!-- v12 -->
+    <phrase id="resetloginretrysuccess" value="Numero di tentativi di login per '%u' resettato" />
+    <!-- v12 -->
+    <phrase id="resetloginretryfailure" value="Reset del numero di tentativi di login di '%u' fallito" />
+    <!-- v12 -->
+    <phrase id="resetsearchbtn" value="Reset" class="icon-reset-search ewIcon" />
+    <!-- v11 -->
+    <phrase id="resetsearch" value="Reset" />
+    <phrase id="rptavg" value="Media" />
+    <phrase id="rptdtlrec" value="Dettagli Recors" />
+    <phrase id="rptgrandtotal" value="Somma Totale" />
+    <phrase id="rptmax" value="Massimo" />
+    <phrase id="rptmin" value="Minimo" />
+    <phrase id="rptsum" value="Somma" />
+    <phrase id="rptsumhead" value="Sommario per" />
+    <phrase id="savebtn" value="Salva" />
+    <!-- v11 -->
+    <phrase id="savecurrentfilter" value="Salva filtro corrente" />
+    <!-- v12 -->
+    <phrase id="saveusername" value="Salva nome utente" />
+    <phrase id="search" value="Cerca" />
+    <phrase id="searchbtn" value="Cerca" class="glyphicon glyphicon-search ewIcon" />
+    <!-- v11 -->
+    <phrase id="searchpanel" value="Pannello di ricerca" />
+    <!-- v11 -->
+    <phrase id="sendemailbtn" value="Invia" />
+    <phrase id="sendemailsuccess" value="Email inviata" client="1" />
+    <phrase id="sendpwd" value="Invia" />
+    <phrase id="sequencenumber" value="%s." />
+    <phrase id="sessionwillexpire" value="La tua sessione scade tra %s secondi. Clicca OK per continuare la sessione." client="1" />
+    <!-- v12 -->
+    <phrase id="sessionexpired" value="Sessione scaduta." client="1" />
+    <!-- v12 -->
+    <phrase id="setpasswordexpiredbtn" value="Imposta password come scaduta" />
+    <!-- v12 -->
+    <phrase id="setpasswordexpiredsuccess" value="Password per '%u' impostata come scaduta" />
+    <!-- v12 -->
+    <phrase id="setpasswordexpiredfailure" value="Impostazione password scaduta per '%u' fallita" />
+    <!-- v12 -->
+    <phrase id="showallbtn" value="Mostra tutto" class="icon-reset-search ewIcon" />
+    <!-- v11 -->
+    <phrase id="showall" value="Mostra tutto" />
+    <!-- v11 -->
+    <phrase id="srchlegend" value="" />
+    <phrase id="table" value="TABELLA" />
+    <phrase id="tbltypetable" value="Tabella: " />
+    <phrase id="tbltypeview" value="Vista: " />
+    <phrase id="tbltypecustomview" value="Vista personalizzata: " />
+    <phrase id="tbltypereport" value="Report: " />
+    <phrase id="to" value="a" />
+    <phrase id="total" value="Totale" />
+    <phrase id="unauthorizeduserid" value="L'utente corrente (%c) non è autorizzato ad assegnare l'user ID (%u)." />
+    <phrase id="unauthorizedparentuserid" value="L'utente corrente (%c) non è autorizzato ad assegnare l'user ID genitore (%p)." />
+    <phrase id="unauthorizedmasteruserid" value="L'utente corrente (%c) non è autorizzato ad inserire il record. Filtro principale: %f" />
+    <phrase id="update" value="Aggiorna" />
+    <phrase id="updatebtn" value="Aggiorna" />
+    <phrase id="updatecancelled" value="Aggiornamento annullato" />
+    <phrase id="updatefailed" value="Aggiornamento fallito" />
+    <phrase id="updatelink" value="Aggiorna" class="glyphicon glyphicon-ok ewIcon" />
+    <!-- v11 -->
+    <phrase id="updateselectall" value="Seleziona tutto" />
+    <!-- v11 -->
+    <phrase id="updateselectedlink" value="Aggiorna record selezionati" class="icon-edit ewIcon" />
+    <!-- v11 -->
+    <phrase id="updatesuccess" value="Aggiornamento eseguito" />
+    <phrase id="uploading" value="Caricamento..." client="1" />
+    <phrase id="uploadstart" value="Inizio" client="1" />
+    <phrase id="uploadcancel" value="Annulla" client="1" />
+    <phrase id="uploaddelete" value="Cancella" client="1" />
+    <phrase id="uploadoverwrite" value="Sovrascrivere il vecchio file?" client="1" />
+    <phrase id="uploaderrmsg1" value="Il file caricato supera la dimensione massima stabilita dal server" />
+    <phrase id="uploaderrmsg2" value="Il file caricato supera la direttiva MAX_FILE_SIZE indicata nel form HTML" />
+    <phrase id="uploaderrmsg3" value="Il file è stato caricato solo parzialmente" />
+    <phrase id="uploaderrmsg4" value="Nessun file caricato" />
+    <phrase id="uploaderrmsg6" value="Cartella temporanea mancante" />
+    <phrase id="uploaderrmsg7" value="Scrittura del file sul disco fallita" />
+    <phrase id="uploaderrmsg8" value="Una estensione PHP ha fermato il caricamento del file" />
+    <phrase id="uploaderrmsgpostmaxsize" value="Il file caricato supera la direttiva post_max_size in php.ini" />
+    <phrase id="uploaderrmsgmaxfilesize" value="File troppo grande" client="1" />
+    <phrase id="uploaderrmsgminfilesize" value="File troppo piccolo" client="1" />
+    <phrase id="uploaderrmsgacceptfiletypes" value="Tipo di file non consentito" client="1" />
+    <phrase id="uploaderrmsgmaxnumberoffiles" value="Numero massimo di file superato" client="1" />
+    <phrase id="uploaderrmsgmaxwidth" value="L'immagine supera la larghezza massima" />
+    <phrase id="uploaderrmsgminwidth" value="L'immagine richiede una larghezza minima" />
+    <phrase id="uploaderrmsgmaxheight" value="L'immagine supera l'altezza massima" />
+    <phrase id="uploaderrmsgminheight" value="L'immagine richiede un'altezza minima" />
+    <phrase id="uploaderrmsgmaxfilelength" value="La lunghezza totale dei nomi di file supera le dimensioni del campo" client="1" />
+    <phrase id="useradministrator" value="Amministratore" client="1" />
+    <!-- v12 -->
+    <phrase id="useranonymous" value="Anonimo" client="1" />
+    <!-- v12 -->
+    <phrase id="userdefault" value="Predefinito" client="1" />
+    <!-- v12 -->
+    <phrase id="useremail" value="Email" />
+    <phrase id="userexists" value="Utente già presente" />
+    <phrase id="userlevel" value="Livello utente: " />
+    <phrase id="userleveladministratorname" value="Nome livello utente per il livello -1 deve essere 'Administrator'" client="1" />
+    <phrase id="userlevelanonymousname" value="Nome livello utente per il livello -2 deve essere 'Anonymous'" client="1" />
+    <!-- v12 -->
+    <phrase id="userlevelpermission" value="Permessi livello utente" />
+    <phrase id="userlevelidinteger" value="L'ID del livello utente deve essere un intero" client="1" />
+    <phrase id="userleveldefaultname" value="Nome livello utente per il livello 0 deve essere 'Default'" client="1" />
+    <phrase id="userlevelidincorrect" value="L'ID del livello utente definito dall'utente deve essere maggiore di 0" client="1" />
+    <phrase id="userlevelnameincorrect" value="Nome livello utente definito dall'utente non può essere 'Administrator' o 'Default'" client="1" />
+    <phrase id="userloggedin" value="Utente '%u' già autenticato" />
+    <phrase id="username" value="Nome utente" />
+    <phrase id="userprofilecorrupted" value="Profilo utente corrotto. Eseguire di nuovo logout e login" />
+    <phrase id="valuenotexist" value="Valore inesistente" client="1" />
+    <!-- v11 -->
+    <phrase id="view" value="Vista" />
+    <phrase id="viewimagegallery" value="Clicca per visualizzare l'immaginee" />
+    <!-- v12 -->
+    <phrase id="viewlink" value="Vista" class="icon-view ewIcon" />
+    <!-- v11 -->
+    <phrase id="viewpageaddlink" value="Aggiungi" class="glyphicon glyphicon-plus ewIcon" />
+    <!-- v11 -->
+    <phrase id="viewpagecopylink" value="Copia" class="icon-copy ewIcon" />
+    <!-- v11 -->
+    <phrase id="viewpagedeletelink" value="Cancella" class="glyphicon glyphicon-trash ewIcon" />
+    <!-- v11 -->
+    <phrase id="viewpagedetaillink" value="" />
+    <phrase id="viewpageeditlink" value="Modifica" class="icon-edit ewIcon" />
+    <!-- v11 -->
+    <phrase id="wrongfiletype" value="Tipo di file non consentito." client="1" />
+    <phrase id="tableorview" value="Tabelle" />
+    <phrase id="=" value="&amp;nbsp;" />
+    <!-- v12 -->
+    <phrase id="equal" value="=" />
+    <!-- v12 -->
+    <phrase id="&lt;&gt;" value="&amp;lt;&amp;gt;" />
+    <phrase id="&lt;" value="&amp;lt;" />
+    <phrase id="&lt;=" value="&amp;lt;=" />
+    <phrase id="&gt;" value="&amp;gt;" />
+    <phrase id="&gt;=" value="&amp;gt;=" />
+    <phrase id="like" value="contiene" />
+    <phrase id="not like" value="non contiene" />
+    <!-- v11.0.3 -->
+    <phrase id="starts with" value="inizia con" />
+    <phrase id="ends with" value="termina con" />
+    <phrase id="is null" value="nullo" />
+    <phrase id="is not null" value="non nullo" />
+    <phrase id="between" value="tra" />
+    <phrase id="and" value="e" />
+    <phrase id="or" value="o" />
+  </global>
+  <project>
+    <phrase id="bodytitle" value="Gestionale pratiche immobiliari" />
+    <phrase id="footertext" value="&amp;copy;2016 Praticheimmobiliari.com. All rights reserved." />
+    <menu id="22">
+      <phrase id="menutext" value="rilievi accessori pratiche" />
+    </menu>
+    <menu id="5">
+      <phrase id="menutext" value="pratiche" />
+    </menu>
+    <menu id="1">
+      <phrase id="menutext" value="comuni" />
+    </menu>
+    <menu id="6">
+      <phrase id="menutext" value="proprietari" />
+    </menu>
+    <menu id="12">
+      <phrase id="menutext" value="users" />
+    </menu>
+    <menu id="3">
+      <phrase id="menutext" value="documenti" />
+    </menu>
+    <menu id="20">
+      <phrase id="menutext" value="Settings" />
+    </menu>
+    <menu id="2">
+      <phrase id="menutext" value="divisioni" />
+    </menu>
+    <menu id="10">
+      <phrase id="menutext" value="stati pratiche" />
+    </menu>
+    <menu id="11">
+      <phrase id="menutext" value="tipologie documenti" />
+    </menu>
+    <menu id="15">
+      <phrase id="menutext" value="audittrail" />
+    </menu>
+    <menu id="4">
+      <phrase id="menutext" value="password resets" />
+    </menu>
+    <menu id="21">
+      <phrase id="menutext" value="Crea Pratica" />
+    </menu>
+    <menu id="7">
+      <phrase id="menutext" value="province" />
+    </menu>
+    <menu id="8">
+      <phrase id="menutext" value="regioni" />
+    </menu>
+    <menu id="9">
+      <phrase id="menutext" value="rilievi pratiche" />
+    </menu>
+    <menu id="13">
+      <phrase id="menutext" value="userlevelpermissions" />
+    </menu>
+    <menu id="14">
+      <phrase id="menutext" value="userlevels" />
+    </menu>
+    <table id="comuni">
+      <phrase id="tblcaption" value="comuni" />
+      <field id="id">
+        <phrase id="fldcaption" value="id" />
+      </field>
+      <field id="cod_regione">
+        <phrase id="fldcaption" value="cod regione" />
+      </field>
+      <field id="cod_provincia">
+        <phrase id="fldcaption" value="cod provincia" />
+      </field>
+      <field id="cod_comune">
+        <phrase id="fldcaption" value="cod comune" />
+      </field>
+      <field id="cod_istat">
+        <phrase id="fldcaption" value="cod istat" />
+      </field>
+      <field id="comune">
+        <phrase id="fldcaption" value="comune" />
+      </field>
+      <field id="sigla_provincia">
+        <phrase id="fldcaption" value="sigla provincia" />
+      </field>
+    </table>
+    <table id="divisioni">
+      <phrase id="tblcaption" value="Divisioni" />
+      <field id="id">
+        <phrase id="fldcaption" value="id" />
+      </field>
+      <field id="codice">
+        <phrase id="fldcaption" value="codice" />
+      </field>
+      <field id="denominazione">
+        <phrase id="fldcaption" value="denominazione" />
+      </field>
+    </table>
+    <table id="documenti">
+      <phrase id="tblcaption" value="Documenti" />
+      <field id="id">
+        <phrase id="fldcaption" value="id" />
+      </field>
+      <field id="pratiche_id">
+        <phrase id="fldcaption" value="pratica" />
+      </field>
+      <field id="tipologie_documenti_id">
+        <phrase id="fldcaption" value="tipologia" />
+      </field>
+      <field id="descrizione">
+        <phrase id="fldcaption" value="descrizione" />
+      </field>
+      <field id="file">
+        <phrase id="fldcaption" value="file" />
+      </field>
+      <field id="data_documento">
+        <phrase id="fldcaption" value="data documento" />
+      </field>
+      <field id="created_at">
+        <phrase id="fldcaption" value="created at" />
+      </field>
+      <field id="updated_at">
+        <phrase id="fldcaption" value="updated at" />
+      </field>
+      <field id="deleted_at">
+        <phrase id="fldcaption" value="deleted at" />
+      </field>
+    </table>
+    <table id="password_resets">
+      <phrase id="tblcaption" value="password resets" />
+      <field id="_email">
+        <phrase id="fldcaption" value="email" />
+      </field>
+      <field id="token">
+        <phrase id="fldcaption" value="token" />
+      </field>
+      <field id="created_at">
+        <phrase id="fldcaption" value="created at" />
+      </field>
+    </table>
+    <table id="pratiche">
+      <phrase id="tblcaption" value="Pratiche" />
+      <phrase id="tblpagecaption1" value="Dati pratica" />
+      <phrase id="tblpagecaption2" value="Dati immobile" />
+      <phrase id="tblpagecaption3" value="Misure" />
+      <phrase id="tblpagecaption4" value="Controllo documenti" />
+      <phrase id="tblpagecaption5" value="Aggiornamenti" />
+      <field id="id">
+        <phrase id="fldcaption" value="id" />
+      </field>
+      <field id="proprietari_id">
+        <phrase id="fldcaption" value="proprietario" />
+      </field>
+      <field id="stati_pratiche_id">
+        <phrase id="fldcaption" value="stato" />
+      </field>
+      <field id="agenzia_id">
+        <phrase id="fldcaption" value="agenzia" />
+      </field>
+      <field id="data_scadenza_mandato">
+        <phrase id="fldcaption" value="data scadenza mandato" />
+      </field>
+      <field id="cod_regione">
+        <phrase id="fldcaption" value="regione" />
+      </field>
+      <field id="cod_provincia">
+        <phrase id="fldcaption" value="provincia" />
+      </field>
+      <field id="cod_comune">
+        <phrase id="fldcaption" value="comune" />
+      </field>
+      <field id="indirizzo">
+        <phrase id="fldcaption" value="indirizzo" />
+      </field>
+      <field id="conformita_urbanistica">
+        <phrase id="fldcaption" value="conformita urbanistica" />
+        <phrase id="fldtagvalue1" value="0" />
+        <phrase id="fldtagcaption1" value="NO" />
+        <phrase id="fldtagvalue2" value="1" />
+        <phrase id="fldtagcaption2" value="SI" />
+      </field>
+      <field id="conformita_catastale">
+        <phrase id="fldcaption" value="conformita catastale" />
+        <phrase id="fldtagvalue1" value="0" />
+        <phrase id="fldtagcaption1" value="NO" />
+        <phrase id="fldtagvalue2" value="1" />
+        <phrase id="fldtagcaption2" value="SI" />
+      </field>
+      <field id="abitabilita">
+        <phrase id="fldcaption" value="abitabilita" />
+        <phrase id="fldtagvalue1" value="0" />
+        <phrase id="fldtagcaption1" value="NO" />
+        <phrase id="fldtagvalue2" value="1" />
+        <phrase id="fldtagcaption2" value="SI" />
+      </field>
+      <field id="valore_rif_imposte">
+        <phrase id="fldcaption" value="valore rif imposte" />
+      </field>
+      <field id="mq_appartamento">
+        <phrase id="fldcaption" value="mq appartamento" />
+      </field>
+      <field id="mq_indipendente">
+        <phrase id="fldcaption" value="mq indipendente" />
+      </field>
+      <field id="mq_semi_indipendente">
+        <phrase id="fldcaption" value="mq semi indipendente" />
+      </field>
+      <field id="mq_negozio">
+        <phrase id="fldcaption" value="mq negozio" />
+      </field>
+      <field id="mq_capannone">
+        <phrase id="fldcaption" value="mq capannone" />
+      </field>
+      <field id="mq_magazzino">
+        <phrase id="fldcaption" value="mq magazzino" />
+      </field>
+      <field id="mq_ufficio">
+        <phrase id="fldcaption" value="mq ufficio" />
+      </field>
+      <field id="mq_piano_terra">
+        <phrase id="fldcaption" value="mq piano terra" />
+      </field>
+      <field id="mq_piano_primo">
+        <phrase id="fldcaption" value="mq piano primo" />
+      </field>
+      <field id="mq_piano_secondo">
+        <phrase id="fldcaption" value="mq piano secondo" />
+      </field>
+      <field id="mq_garage">
+        <phrase id="fldcaption" value="mq garage" />
+      </field>
+      <field id="mq_cantina">
+        <phrase id="fldcaption" value="mq cantina" />
+      </field>
+      <field id="mq_soffitta_mansarda">
+        <phrase id="fldcaption" value="mq soffitta mansarda" />
+      </field>
+      <field id="mq_terreno_giardino">
+        <phrase id="fldcaption" value="mq terreno giardino" />
+      </field>
+      <field id="mq_terrazzi_balconi">
+        <phrase id="fldcaption" value="mq terrazzi balconi" />
+      </field>
+      <field id="mq_taverna">
+        <phrase id="fldcaption" value="mq taverna" />
+      </field>
+      <field id="mq_soppalco">
+        <phrase id="fldcaption" value="mq soppalco" />
+      </field>
+      <field id="mq_campo_libero_testo">
+        <phrase id="fldcaption" value="mq campo libero testo" />
+      </field>
+      <field id="mq_campo_libero">
+        <phrase id="fldcaption" value="mq campo libero" />
+      </field>
+      <field id="atto_provenienza">
+        <phrase id="fldcaption" value="atto provenienza" />
+        <phrase id="fldtagvalue1" value="0" />
+        <phrase id="fldtagcaption1" value="NO" />
+        <phrase id="fldtagvalue2" value="1" />
+        <phrase id="fldtagcaption2" value="SI" />
+      </field>
+      <field id="classe_energetica">
+        <phrase id="fldcaption" value="classe energetica" />
+      </field>
+      <field id="eventuali_difformita_rilevate">
+        <phrase id="fldcaption" value="eventuali difformita rilevate" />
+      </field>
+      <field id="soluzioni_proposte">
+        <phrase id="fldcaption" value="soluzioni proposte" />
+      </field>
+      <field id="note">
+        <phrase id="fldcaption" value="note" />
+      </field>
+      <field id="tempo_stimato_rogito">
+        <phrase id="fldcaption" value="tempo stimato rogito" />
+      </field>
+      <field id="created_at">
+        <phrase id="fldcaption" value="data inserimento" />
+      </field>
+      <field id="relazione_completa">
+        <phrase id="fldcaption" value="relazione completa" />
+        <phrase id="fldtagvalue1" value="0" />
+        <phrase id="fldtagcaption1" value="NO" />
+        <phrase id="fldtagvalue2" value="1" />
+        <phrase id="fldtagcaption2" value="SI" />
+      </field>
+      <field id="data_completamento_relazione">
+        <phrase id="fldcaption" value="data completamento relazione" />
+      </field>
+      <field id="user_id">
+        <phrase id="fldcaption" value="inserita da" />
+      </field>
+      <field id="divisioni_id">
+        <phrase id="fldcaption" value="divisione" />
+      </field>
+      <field id="updated_at">
+        <phrase id="fldcaption" value="updated at" />
+      </field>
+      <field id="deleted_at">
+        <phrase id="fldcaption" value="deleted at" />
+      </field>
+    </table>
+    <table id="proprietari">
+      <phrase id="tblcaption" value="Proprietari" />
+      <field id="id">
+        <phrase id="fldcaption" value="id" />
+      </field>
+      <field id="nominativo">
+        <phrase id="fldcaption" value="nominativo" />
+      </field>
+      <field id="azienda">
+        <phrase id="fldcaption" value="azienda" />
+      </field>
+      <field id="cf_piva">
+        <phrase id="fldcaption" value="cf piva" />
+      </field>
+      <field id="indirizzo">
+        <phrase id="fldcaption" value="indirizzo" />
+      </field>
+      <field id="comune">
+        <phrase id="fldcaption" value="comune" />
+      </field>
+      <field id="telefono">
+        <phrase id="fldcaption" value="telefono" />
+      </field>
+      <field id="cellulare">
+        <phrase id="fldcaption" value="cellulare" />
+      </field>
+      <field id="_email">
+        <phrase id="fldcaption" value="email" />
+      </field>
+      <field id="divisioni_id">
+        <phrase id="fldcaption" value="ufficio" />
+      </field>
+    </table>
+    <table id="province">
+      <phrase id="tblcaption" value="province" />
+      <field id="id">
+        <phrase id="fldcaption" value="id" />
+      </field>
+      <field id="cod_regione">
+        <phrase id="fldcaption" value="cod regione" />
+      </field>
+      <field id="cod_provincia">
+        <phrase id="fldcaption" value="cod provincia" />
+      </field>
+      <field id="provincia">
+        <phrase id="fldcaption" value="provincia" />
+      </field>
+      <field id="sigla">
+        <phrase id="fldcaption" value="sigla" />
+      </field>
+    </table>
+    <table id="regioni">
+      <phrase id="tblcaption" value="regioni" />
+      <field id="id">
+        <phrase id="fldcaption" value="id" />
+      </field>
+      <field id="cod_regione">
+        <phrase id="fldcaption" value="cod regione" />
+      </field>
+      <field id="regione">
+        <phrase id="fldcaption" value="regione" />
+      </field>
+    </table>
+    <table id="rilievi_pratiche">
+      <phrase id="tblcaption" value="Mq immobile" />
+      <field id="id">
+        <phrase id="fldcaption" value="id" />
+      </field>
+      <field id="pratiche_id">
+        <phrase id="fldcaption" value="pratica" />
+      </field>
+      <field id="descrizione">
+        <phrase id="fldcaption" value="vano" />
+      </field>
+      <field id="valore">
+        <phrase id="fldcaption" value="mq" />
+      </field>
+      <field id="created_at">
+        <phrase id="fldcaption" value="created at" />
+      </field>
+      <field id="updated_at">
+        <phrase id="fldcaption" value="updated at" />
+      </field>
+      <field id="deleted_at">
+        <phrase id="fldcaption" value="deleted at" />
+      </field>
+    </table>
+    <table id="stati_pratiche">
+      <phrase id="tblcaption" value="Stati pratiche" />
+      <field id="id">
+        <phrase id="fldcaption" value="id" />
+      </field>
+      <field id="created_at">
+        <phrase id="fldcaption" value="created at" />
+      </field>
+      <field id="updated_at">
+        <phrase id="fldcaption" value="updated at" />
+      </field>
+      <field id="titolo">
+        <phrase id="fldcaption" value="titolo" />
+      </field>
+      <field id="order">
+        <phrase id="fldcaption" value="order" />
+      </field>
+      <field id="deleted_at">
+        <phrase id="fldcaption" value="deleted at" />
+      </field>
+      <field id="class">
+        <phrase id="fldcaption" value="class" />
+      </field>
+    </table>
+    <table id="tipologie_documenti">
+      <phrase id="tblcaption" value="Tipologie documenti" />
+      <field id="id">
+        <phrase id="fldcaption" value="id" />
+      </field>
+      <field id="created_at">
+        <phrase id="fldcaption" value="created at" />
+      </field>
+      <field id="updated_at">
+        <phrase id="fldcaption" value="updated at" />
+      </field>
+      <field id="titolo">
+        <phrase id="fldcaption" value="titolo" />
+      </field>
+      <field id="codice">
+        <phrase id="fldcaption" value="codice" />
+      </field>
+      <field id="order">
+        <phrase id="fldcaption" value="order" />
+      </field>
+      <field id="deleted_at">
+        <phrase id="fldcaption" value="deleted at" />
+      </field>
+    </table>
+    <table id="users">
+      <phrase id="tblcaption" value="Utenti" />
+      <field id="id">
+        <phrase id="fldcaption" value="id" />
+      </field>
+      <field id="group_id">
+        <phrase id="fldcaption" value="profilo" />
+      </field>
+      <field id="_email">
+        <phrase id="fldcaption" value="email" />
+      </field>
+      <field id="password">
+        <phrase id="fldcaption" value="password" />
+      </field>
+      <field id="name">
+        <phrase id="fldcaption" value="denominazione" />
+      </field>
+      <field id="comune">
+        <phrase id="fldcaption" value="comune" />
+      </field>
+      <field id="cf_piva">
+        <phrase id="fldcaption" value="cf piva" />
+      </field>
+      <field id="indirizzo">
+        <phrase id="fldcaption" value="indirizzo" />
+      </field>
+      <field id="telefono">
+        <phrase id="fldcaption" value="telefono" />
+      </field>
+      <field id="cellulare">
+        <phrase id="fldcaption" value="cellulare" />
+      </field>
+      <field id="denominazione">
+        <phrase id="fldcaption" value="nominativo" />
+      </field>
+      <field id="divisioni_id">
+        <phrase id="fldcaption" value="ufficio" />
+      </field>
+      <field id="created_at">
+        <phrase id="fldcaption" value="created at" />
+      </field>
+      <field id="remember_token">
+        <phrase id="fldcaption" value="remember token" />
+      </field>
+      <field id="updated_at">
+        <phrase id="fldcaption" value="updated at" />
+      </field>
+    </table>
+    <table id="userlevelpermissions">
+      <phrase id="tblcaption" value="userlevelpermissions" />
+      <field id="userlevelid">
+        <phrase id="fldcaption" value="userlevelid" />
+      </field>
+      <field id="_tablename">
+        <phrase id="fldcaption" value="tablename" />
+      </field>
+      <field id="permission">
+        <phrase id="fldcaption" value="permission" />
+      </field>
+    </table>
+    <table id="userlevels">
+      <phrase id="tblcaption" value="userlevels" />
+      <field id="userlevelid">
+        <phrase id="fldcaption" value="userlevelid" />
+      </field>
+      <field id="userlevelname">
+        <phrase id="fldcaption" value="userlevelname" />
+      </field>
+    </table>
+    <table id="audittrail">
+      <phrase id="tblcaption" value="audittrail" />
+      <field id="id">
+        <phrase id="fldcaption" value="id" />
+      </field>
+      <field id="datetime">
+        <phrase id="fldcaption" value="datetime" />
+      </field>
+      <field id="script">
+        <phrase id="fldcaption" value="script" />
+      </field>
+      <field id="user">
+        <phrase id="fldcaption" value="user" />
+      </field>
+      <field id="action">
+        <phrase id="fldcaption" value="action" />
+      </field>
+      <field id="_table">
+        <phrase id="fldcaption" value="table" />
+      </field>
+      <field id="_field">
+        <phrase id="fldcaption" value="field" />
+      </field>
+      <field id="keyvalue">
+        <phrase id="fldcaption" value="keyvalue" />
+      </field>
+      <field id="oldvalue">
+        <phrase id="fldcaption" value="oldvalue" />
+      </field>
+      <field id="newvalue">
+        <phrase id="fldcaption" value="newvalue" />
+      </field>
+    </table>
+    <table id="rilievi_accessori_pratiche">
+      <phrase id="tblcaption" value="Mq accessori esterni" />
+      <field id="id">
+        <phrase id="fldcaption" value="id" />
+      </field>
+      <field id="created_at">
+        <phrase id="fldcaption" value="created at" />
+      </field>
+      <field id="updated_at">
+        <phrase id="fldcaption" value="updated at" />
+      </field>
+      <field id="pratiche_id">
+        <phrase id="fldcaption" value="pratiche id" />
+      </field>
+      <field id="descrizione">
+        <phrase id="fldcaption" value="annesso/accessorio" />
+      </field>
+      <field id="valore">
+        <phrase id="fldcaption" value="mq" />
+      </field>
+      <field id="deleted_at">
+        <phrase id="fldcaption" value="deleted at" />
+      </field>
+    </table>
+  </project>
+</ew-language>

@@ -1,0 +1,60 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: infra/docker/apache-php/Dockerfile
+    ports:
+      - target: 80
+        published: ${WEB_PORT:-8000}
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: ./web
+        target: /var/www/html
+    environment:
+      TZ: ${TZ:-Europe/Rome}
+      APP_URL: ${APP_URL:-http://localhost:8000}
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: ${DB_NAME:-praticheimmobiliaripm}
+      DB_USER: ${DB_USER:-praticheimmobiliari}
+      DB_PASS: ${DB_PASS:-secret}
+    depends_on:
+      - db
+    restart: unless-stopped
+
+  db:
+    image: mysql:5.7
+    ports:
+      - target: 3306
+        published: ${DB_PORT:-3306}
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: ${APP_DATA_FOLDER:-./data}/mysql
+        target: /var/lib/mysql
+      - type: bind
+        source: ./infra/docker/mysql/my.cnf
+        target: /etc/mysql/conf.d/praticheimmobiliari.cnf
+        read_only: true
+      - type: bind
+        source: ./infra/docker/mysql/initdb
+        target: /docker-entrypoint-initdb.d
+        read_only: true
+    environment:
+      TZ: ${TZ:-Europe/Rome}
+      MYSQL_DATABASE: ${DB_NAME:-praticheimmobiliaripm}
+      MYSQL_USER: ${DB_USER:-praticheimmobiliari}
+      MYSQL_PASSWORD: ${DB_PASS:-secret}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASS:-root}
+    restart: unless-stopped
+
+  adminer:
+    image: adminer:4
+    ports:
+      - target: 8080
+        published: ${ADMINER_PORT:-8001}
+        protocol: tcp
+    depends_on:
+      - db
+    restart: unless-stopped

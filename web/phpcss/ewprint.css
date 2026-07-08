@@ -1,0 +1,79 @@
+@media print{
+
+	body {
+			background-color: white; /* background color */
+			font-size: xx-small; /* font size - DO NOT CHANGE! */
+		}
+
+
+		.table td, .table th {
+			font-size: 12px;
+		}
+
+		.table {
+			margin-bottom: 0px;
+		}
+
+		.table>tbody>tr>td, .table>tbody>tr>th, .table>tfoot>tr>td, .table>tfoot>tr>th, .table>thead>tr>td, .table>thead>tr>th {
+			padding: 5px;
+			line-height: 1.22857;
+			vertical-align: top;
+			border-top: 0.5px solid #e7ecf1;
+		}
+
+		.table>tbody>tr:first-child>td  {
+
+			border-top-style: none;
+		}
+
+		.panel-body {
+			padding: 8px;
+		}
+
+
+		.panel {
+			 margin-bottom: 10px;
+		}
+
+	.panel-heading a, .panel-heading a:active, .panel-heading a:focus, .panel-heading a:hover, .panel-title {
+			font-size: 14px;
+			font-weight: bold;
+			color: #fff !important;
+			-webkit-print-color-adjust: exact;
+
+
+		}
+
+	.panel-default>.panel-heading {
+		color: #fff !important;
+		background-color: #AAAAAA !important;
+		border-color: #ddd !important;
+		-webkit-print-color-adjust: exact;
+	}
+
+
+		.col-print-1 {width:8%;  float:left;}
+		.col-print-2 {width:16%; float:left;}
+		.col-print-3 {width:25%; float:left;}
+		.col-print-4 {width:33%; float:left;}
+		.col-print-5 {width:42%; float:left;}
+		.col-print-6 {width:50%; float:left;}
+		.col-print-7 {width:58%; float:left;}
+		.col-print-8 {width:66%; float:left;}
+		.col-print-9 {width:75%; float:left;}
+		.col-print-10{width:83%; float:left;}
+		.col-print-11{width:92%; float:left;}
+		.col-print-12{width:100%; float:left;}
+
+
+	hr {
+		border: 0;
+		border-top-style:none;
+		border-bottom: 0;
+		margin: 5px ;
+	}
+
+
+
+
+	}

@@ -1,0 +1,40 @@
+**Avvio con Docker Compose**
+
+Il progetto nella cartella `web` e' un applicativo PHP legacy. L'ambiente Docker usa:
+
+- Apache con PHP 5.6 per servire direttamente `web`
+- MySQL 5.7
+- Adminer per gestire il database
+
+Preparazione:
+
+```
+cp .env.example .env
+make init
+```
+
+Applicazione:
+
+```
+http://localhost:8000/
+```
+
+Adminer:
+
+```
+http://localhost:8001/
+server: db
+database: praticheimmobiliaripm
+user/password: valori in .env
+```
+
+Il database viene salvato in `${APP_DATA_FOLDER}/mysql`, di default `./data/mysql`.
+
+**Import database**
+
+Mettere eventuali dump `.sql`, `.sql.gz` o `.sh` in `infra/docker/mysql/initdb` prima del primo avvio. MySQL esegue quei file solo quando la cartella dati e' vuota. Per reimportare da zero:
+
+```
+make destroy-volumes
+make init
+```
