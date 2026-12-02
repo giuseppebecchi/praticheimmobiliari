@@ -25,10 +25,7 @@ services:
 
   db:
     image: mysql:5.7
-    ports:
-      - target: 3306
-        published: ${DB_PORT:-3306}
-        protocol: tcp
+    # Database access stays on the internal Compose network (app -> db:3306).
     volumes:
       - type: bind
         source: ${APP_DATA_FOLDER:-./data}/mysql
